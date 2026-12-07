@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (114 done, 31 deferred, 1042 to do, 118 skipped of 1305)
+## Progress  (138 done, 31 deferred, 1018 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -85,6 +85,30 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ⏸ [icon_3](https://www.ncl.ucar.edu/Applications/icon.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [icon_5](https://www.ncl.ucar.edu/Applications/icon.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [icon_6](https://www.ncl.ucar.edu/Applications/icon.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ✅ [maponly_1](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_11](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_12](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_13](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_14](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_16](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_17](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_18](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_19](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_2](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_21](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_22](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_23](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_24](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_26](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_27](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_29](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_3](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_4](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_5](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_6](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_7](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_8](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
+| ✅ [maponly_9](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
 | ✅ [mask_1](https://www.ncl.ucar.edu/Applications/mask.shtml) | A | UXarray where / xarray / numpy; added ncl_map_ticks; better = uxarray polycollection on shared scale |
 | ✅ [mask_2](https://www.ncl.ucar.edu/Applications/mask.shtml) | A | land over contours; added hackn.maps |
 | ✅ [mask_3](https://www.ncl.ucar.edu/Applications/mask.shtml) | A | value-range mask; 3 tiers |
