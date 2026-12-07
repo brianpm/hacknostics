@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (244 done, 27 deferred, 916 to do, 118 skipped of 1305)
+## Progress  (247 done, 27 deferred, 913 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -189,6 +189,9 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [panel_28](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 60 small maps 10x6, raster fill, outer-only ticks; seeded random |
 | ✅ [panel_29](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | Alaska 6 models x 3 periods, 2 colour tables/labelbars; data from Shea's NCL_WKSHOP/ALASKA/Bennett (18 pinned files) |
 | ✅ [panel_3](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [panel_33](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | TS.cam3 Jan fields and differences; two subfigure sets (panel_two_sets) |
+| ✅ [panel_34](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic dummy data; two layouts of two-set panels (second frame saved as _ncl_2) |
+| ✅ [panel_35](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic data; three attached plots with shared labelbar (no UXarray tier: index grids) |
 | ✅ [panel_4](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_5](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_6](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 4 polar ocean maps; uneven-lat weights (uneven_lat) in tiers; better plot shares scale per row |
