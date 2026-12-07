@@ -1,6 +1,6 @@
 # Working notes: NCL → Python examples
 
-Last updated 2026-12-07. 260 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20, panel_17,21,22,23,24,26, panel_9,10,11,27,28,29, panel_33,34,35, panel_30,36,37, panel_38,39,40, panel_41,42,43, panel_15_old,trilbar_17,trilbar_18,5x2_33,old_34); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
+Last updated 2026-12-07. 265 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20, panel_17,21,22,23,24,26, panel_9,10,11,27,28,29, panel_33,34,35, panel_30,36,37, panel_38,39,40, panel_41,42,43, panel_15_old,trilbar_17,trilbar_18,5x2_33,old_34, overlay_4,7,8,15); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
 
 ## Goal (the user's words, condensed)
 Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/) to Python, systematically.

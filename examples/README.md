@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (261 done, 31 deferred, 895 to do, 118 skipped of 1305)
+## Progress  (265 done, 31 deferred, 891 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -165,8 +165,12 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ⏸ [mpas_8](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [mpas_9](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ✅ [overlay_1](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | T fill + U lines at 501 hPa (NCL {500} = nearest level); better swaps roles |
+| ✅ [overlay_15](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | overlay inherits base axes and clips; better = shared autoscaled axes |
 | ✅ [overlay_2](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | same picture as overlay_1 in one NCL call; better: U shaded diverging, T lines |
 | ✅ [overlay_3](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | second map drawn on first; better: side-by-side panels |
+| ✅ [overlay_4](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | two histograms in one frame; floattointeger truncation artefact |
+| ✅ [overlay_7](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | three uv300 curves + legend annotation |
+| ✅ [overlay_8](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | markers on bullseye contours; interpolation tiers |
 | ✅ [panel_1](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_10](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | Hovmoeller with attached zonal-average plot via sharey; time-lon section, no UXarray tier |
 | ✅ [panel_11](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | gsnPanelRowSpec (1,3,2,1) centred and left-justified via GridSpec; no UXarray tier |
