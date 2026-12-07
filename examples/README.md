@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (138 done, 31 deferred, 1018 to do, 118 skipped of 1305)
+## Progress  (176 done, 31 deferred, 980 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -37,8 +37,30 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [box_2](https://www.ncl.ucar.edu/Applications/box.shtml) | C | per-box colours/thickness |
 | ✅ [box_3](https://www.ncl.ucar.edu/Applications/box.shtml) | C | polymarkers on box plot |
 | ✅ [box_5](https://www.ncl.ucar.edu/Applications/box.shtml) | C | stats from data using NCL's percentile rule (differs from np.percentile) |
+| ✅ [ce_1](https://www.ncl.ucar.edu/Applications/cylineq.shtml) | B | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [ce_2](https://www.ncl.ucar.edu/Applications/cylineq.shtml) | B | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [ce_3](https://www.ncl.ucar.edu/Applications/cylineq.shtml) | B | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [ce_4](https://www.ncl.ucar.edu/Applications/cylineq.shtml) | B | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [ce_5](https://www.ncl.ucar.edu/Applications/cylineq.shtml) | B | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
 | ⏸ [climo_1](https://www.ncl.ucar.edu/Applications/climo.shtml) | A | legacy: examples/ncl_to_python/climo_1.py; deferred: needs seasonal runave, decadal ttest, stipple overlay, NCL contour/labelbar helpers (do after a simpler map example); data slpNCEP.nc |
 | ✅ [climo_4](https://www.ncl.ucar.edu/Applications/climo.shtml) | A | examples/ncl_examples/plot_types/climo_4 (UXarray zonal_mean; ncl_palette/ncl_labelbar helpers) |
+| ✅ [conLab_1](https://www.ncl.ucar.edu/Applications/contourLab.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [conLab_2](https://www.ncl.ucar.edu/Applications/contourLab.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [conLab_3](https://www.ncl.ucar.edu/Applications/contourLab.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [conLab_4](https://www.ncl.ucar.edu/Applications/contourLab.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [conLab_5](https://www.ncl.ucar.edu/Applications/contourLab.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [conLab_7](https://www.ncl.ucar.edu/Applications/contourLab.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [conLab_8](https://www.ncl.ucar.edu/Applications/contourLab.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [conLev_1](https://www.ncl.ucar.edu/Applications/contourLev.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [conLev_2](https://www.ncl.ucar.edu/Applications/contourLev.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [conLev_4](https://www.ncl.ucar.edu/Applications/contourLev.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [conLev_5](https://www.ncl.ucar.edu/Applications/contourLev.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [conLev_6](https://www.ncl.ucar.edu/Applications/contourLev.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [coneff_1](https://www.ncl.ucar.edu/Applications/coneff.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [coneff_2](https://www.ncl.ucar.edu/Applications/coneff.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [coneff_3](https://www.ncl.ucar.edu/Applications/coneff.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [coneff_4](https://www.ncl.ucar.edu/Applications/coneff.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [coneff_5](https://www.ncl.ucar.edu/Applications/coneff.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
 | ✅ [dev_1](https://www.ncl.ucar.edu/Applications/dev.shtml) | A | 3 tiers; NCL defaults approximated |
 | ✅ [h_lat_2](https://www.ncl.ucar.edu/Applications/height_lat.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
 | ✅ [h_lat_3](https://www.ncl.ucar.edu/Applications/height_lat.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
@@ -85,6 +107,14 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ⏸ [icon_3](https://www.ncl.ucar.edu/Applications/icon.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [icon_5](https://www.ncl.ucar.edu/Applications/icon.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [icon_6](https://www.ncl.ucar.edu/Applications/icon.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ✅ [lb_1](https://www.ncl.ucar.edu/Applications/labelbar.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [lb_10](https://www.ncl.ucar.edu/Applications/labelbar.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [lb_2](https://www.ncl.ucar.edu/Applications/labelbar.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [lb_3](https://www.ncl.ucar.edu/Applications/labelbar.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [lb_4](https://www.ncl.ucar.edu/Applications/labelbar.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [lb_6](https://www.ncl.ucar.edu/Applications/labelbar.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [lb_8](https://www.ncl.ucar.edu/Applications/labelbar.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [lb_9](https://www.ncl.ucar.edu/Applications/labelbar.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
 | ✅ [maponly_1](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
 | ✅ [maponly_11](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
 | ✅ [maponly_12](https://www.ncl.ucar.edu/Applications/maponly.shtml) | P | map only, no data tiers; Natural Earth replaces NCL map databases |
@@ -139,6 +169,14 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [scatter_9](https://www.ncl.ucar.edu/Applications/interp1d.shtml) | C | lspoly cubic; NCL evaluates the fit at y, we use x |
 | ✅ [stream_1](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | 3 tiers; NCL defaults approximated |
 | ✅ [stream_4](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | 3 tiers; NCL defaults approximated |
+| ✅ [title_1](https://www.ncl.ucar.edu/Applications/title.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [title_2](https://www.ncl.ucar.edu/Applications/title.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [title_3](https://www.ncl.ucar.edu/Applications/title.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [title_4](https://www.ncl.ucar.edu/Applications/title.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [title_5](https://www.ncl.ucar.edu/Applications/title.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [title_6](https://www.ncl.ucar.edu/Applications/title.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [title_7](https://www.ncl.ucar.edu/Applications/title.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [title_8](https://www.ncl.ucar.edu/Applications/title.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
 | ✅ [topo_1](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | see notebook |
 | ✅ [topo_2](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | see notebook |
 | ⏸ [topo_3](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
