@@ -14,6 +14,7 @@ CACHE = pooch.os_cache("hacknostics")
 SOURCES = [
     "https://github.com/NCAR/geocat-datafiles/raw/main/netcdf_files/",
     "https://github.com/NCAR/geocat-datafiles/raw/main/ascii_files/",
+    "https://github.com/NCAR/geocat-datafiles/raw/main/binary_files/",
     "https://www.ncl.ucar.edu/Applications/Data/cdf/",
 ]
 FILES = {  # name -> sha256 (None = not pinned yet)
@@ -28,6 +29,7 @@ FILES = {  # name -> sha256 (None = not pinned yet)
     "seam.nc": "3a0f6483da36e91eab870734ecd1fd214a1b7f170399d61a916371e4395f4869",
     "ctcbay.nc": "20eb742b3b06003fa7b991234002d2518823900e98ae5e4e0ec256ebdc0778e8",
     "83.nc": "2f7075f8ce482d95d701e61cce82be57b4da2cb00e164ab466e52dfcd40566b0",
+    "ETOPO5.DAT": "471d3dd534144aa9a6551fe3e76320a06a45dade6fd8d45f7d6ad981d59f93c3",
     "uv300.nc": "ce36d7b097d426ce7e0b1da32f1a58473c5185474a86cef591ab01152602d13d",
 }
 
@@ -45,3 +47,12 @@ def fetch(name: str) -> str:
 
 def open_dataset(name: str, **kw) -> xr.Dataset:
     return xr.open_dataset(fetch(name), **kw)
+
+
+def open_etopo5() -> xr.DataArray:
+    """NCL's ETOPO5.DAT: 5-arc-minute elevation (m), 2160 x 4320 big-endian int16, as in NCL's `read_elev_data`
+    (lat 90..-90, lon 0..360 as `fspan`s, i.e. including both ends)."""
+    import numpy as np
+    z = np.fromfile(fetch("ETOPO5.DAT"), dtype=">i2").reshape(2160, 4320).astype("int16")
+    return xr.DataArray(z, dims=("lat", "lon"), name="elev", attrs={"units": "m"},
+                        coords={"lat": np.linspace(90, -90, 2160), "lon": np.linspace(0, 360, 4320)})

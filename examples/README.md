@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (58 done, 23 deferred, 1106 to do, 118 skipped of 1305)
+## Progress  (62 done, 23 deferred, 1102 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -65,7 +65,11 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [scatter_1](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | random_chi scatter; numpy/pandas/polars |
 | ✅ [scatter_4](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | runave + regline; added hackn.ncl_funcs.runave |
 | ✅ [scatter_9](https://www.ncl.ucar.edu/Applications/interp1d.shtml) | C | lspoly cubic; NCL evaluates the fit at y, we use x |
+| ✅ [topo_1](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | see notebook |
+| ✅ [topo_2](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | see notebook |
 | ✅ [trimesh_1](https://www.ncl.ucar.edu/Applications/trimesh.shtml) | A | from_topology; node->face topological_mean; ele minus 1 |
+| ✅ [trimesh_3](https://www.ncl.ucar.edu/Applications/trimesh.shtml) | A | see notebook |
+| ✅ [trimesh_4](https://www.ncl.ucar.edu/Applications/trimesh.shtml) | A | see notebook |
 | ⏸ [wind_1](https://www.ncl.ucar.edu/Applications/wind.shtml) | B | legacy: examples/ncl_to_python/wind_1.py; deferred: spectral divergence (uv2dvG/dv2uvg) needs windspharm or geocat; decide on spectral dependency first |
 | ⏸ [wind_3](https://www.ncl.ucar.edu/Applications/wind.shtml) | B | legacy: examples/ncl_to_python/wind_3.py; deferred: same spectral-wind dependency as wind_1 |
 | ✅ [xy_1](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | examples/ncl_examples/plot_types/xy_1 |
