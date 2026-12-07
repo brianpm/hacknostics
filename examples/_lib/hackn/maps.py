@@ -103,3 +103,33 @@ def match_height(fig, ax, side):
     fig.set_layout_engine("none")
     a, s = ax.get_position(), side.get_position()
     side.set_position([s.x0, a.y0, s.width, a.height])
+
+
+def cyclic(a):
+    """(lon, lat, values) of a (lat, lon) DataArray with the first longitude repeated at the end."""
+    from cartopy.util import add_cyclic_point
+    v, lon = add_cyclic_point(a.values, coord=a[a.dims[-1]].values)
+    return lon, a[a.dims[-2]].values, v
+
+
+def geo(ax, land="0.8", extent=None, lon_step=60, lat_step=30):
+    """NCL's default map dressing: grey land, coastlines, lat/lon tick labels."""
+    import cartopy.crs as ccrs
+    import cartopy.feature as cfeature
+    from .ncl_style import ncl_map_ticks
+    if extent is None:
+        ax.set_global()
+    else:
+        ax.set_extent(extent, ccrs.PlateCarree())
+    ax.add_feature(cfeature.LAND, facecolor=land, zorder=0)
+    ax.add_feature(cfeature.COASTLINE, lw=0.4)
+    ncl_map_ticks(ax, lon_step, lat_step)
+
+
+def to_ux(a):
+    """A (lat, lon) DataArray as a UXarray face variable on the matching structured grid (lat made ascending)."""
+    import uxarray as ux
+    lat, lon = a.dims[-2], a.dims[-1]
+    a = a.sortby(lat)
+    grid = ux.Grid.from_structured(lon=a[lon].values, lat=a[lat].values)
+    return ux.UxDataArray(a.values.reshape(a.shape[:-2] + (-1,)), dims=list(a.dims[:-2]) + ["n_face"], uxgrid=grid, name=a.name)

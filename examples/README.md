@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (72 done, 31 deferred, 1084 to do, 118 skipped of 1305)
+## Progress  (78 done, 31 deferred, 1078 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -68,6 +68,12 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [panel_3](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_4](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_5](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [regrid_1](https://www.ncl.ucar.edu/Applications/regrid.shtml) | A | UXarray remap + xarray/numpy or hackn.regrid; not compared with NCL output numerically |
+| ✅ [regrid_11](https://www.ncl.ucar.edu/Applications/regrid.shtml) | A | UXarray remap + xarray/numpy or hackn.regrid; not compared with NCL output numerically |
+| ✅ [regrid_2](https://www.ncl.ucar.edu/Applications/regrid.shtml) | A | UXarray remap + xarray/numpy or hackn.regrid; not compared with NCL output numerically |
+| ✅ [regrid_3](https://www.ncl.ucar.edu/Applications/regrid.shtml) | A | UXarray remap + xarray/numpy or hackn.regrid; not compared with NCL output numerically |
+| ✅ [regrid_4](https://www.ncl.ucar.edu/Applications/regrid.shtml) | A | UXarray remap + xarray/numpy or hackn.regrid; not compared with NCL output numerically |
+| ✅ [regrid_5](https://www.ncl.ucar.edu/Applications/regrid.shtml) | A | UXarray remap + xarray/numpy or hackn.regrid; not compared with NCL output numerically |
 | ✅ [scatter_1](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | random_chi scatter; numpy/pandas/polars |
 | ✅ [scatter_4](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | runave + regline; added hackn.ncl_funcs.runave |
 | ✅ [scatter_9](https://www.ncl.ucar.edu/Applications/interp1d.shtml) | C | lspoly cubic; NCL evaluates the fit at y, we use x |
