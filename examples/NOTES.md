@@ -1,6 +1,6 @@
 # Working notes: NCL → Python examples
 
-Last updated 2026-12-07. 213 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4 and veceff_1..4); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
+Last updated 2026-12-07. 221 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
 
 ## Goal (the user's words, condensed)
 Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/) to Python, systematically.
@@ -71,7 +71,7 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 - `hackn.contour`: `nice_levels`, `nice_mnmxintvl` (written from NCL's docs, unverified), `lines`, `shade` (pattern fill), `pressure_axis`.
 - `hackn.regrid`: `gauss_lat`, `spectral` (g2gsh/g2fsh/f2fsh/f2gsh), `conservative`; self-check: `python -m hackn.regrid`.
 - `hackn.vectors`: `line_arrows` (NCL line arrows, head scales with length), `fill_arrows` (NCL filled-arrow shape fractions, approximate); both work in data units, so use `aspect="equal"` or the angles are wrong.
-- `hackn.ncl_funcs`: `lat_weights`, `wgt_areaave`, `yyyymm_to_yyyyfrac`, `runave`, `hist_counts_pd`, `hist_counts_pl`.
+- `hackn.ncl_funcs`: `area_mean_tiers(a)` (UXarray face areas / xarray / numpy area-weighted mean, NaN-aware, returns the three numbers), `lat_weights`, `wgt_areaave`, `yyyymm_to_yyyyfrac`, `runave`, `hist_counts_pd`, `hist_counts_pl`.
 
 ## Lessons learned
 **UXarray**
@@ -119,6 +119,11 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 - White arrows or barbs vanish on pale shading: use black with `patheffects.withStroke(foreground="white")`.
 - Vector examples on an index grid or a (time, level) section get no UXarray tier; say so in the notebook.
 - NCL's `vcMinDistanceF` is NDC-based and depends on the viewport: `veceff_4` has its own `thin()`; counts differ from NCL's.
+
+- A map centred on 180 (`PlateCarree(central_longitude=180)`) has axis values = longitude - 180: shift them back in the tick formatter. `ncl_map_ticks` is only right for central_longitude 0, so give regional windows (e.g. 230-300E) a plain PlateCarree and `set_extent(..., crs=PlateCarree())`.
+- `add_feature(cfeature.STATES, color=...)` fills the polygons: use `edgecolor=`.
+- NCL `{500}` coordinate subscripting takes the *nearest* level (80.nc has 501.28 hPa, not 500).
+- `contourf(levels=..., cmap=ListedColormap(pal[1:-1], over=, under=), extend="both")` reproduces NCL's palette-thinning with out-of-range colours; do not also pass a `BoundaryNorm`.
 
 **Environment**
 - macOS `sed -i` needs `-i ''`. `cmaps` supplies NCL colour tables (`geocat.viz` does not).

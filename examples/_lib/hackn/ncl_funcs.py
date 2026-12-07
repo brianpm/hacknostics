@@ -57,3 +57,24 @@ def runave(x, n):
     s0 = (n - 1) // 2
     out[s0:s0 + len(v)] = v
     return out
+
+
+def area_mean_tiers(a: xr.DataArray, lat="lat", lon="lon"):
+    """Area-weighted mean of a (lat, lon) field, skipping NaNs, three ways: (UXarray, xarray, numpy).
+
+    UXarray: true face areas of the structured grid (`Grid.from_structured`, which also handles Gaussian latitudes), weighted by hand so that NaNs are skipped.
+    xarray / numpy: cos(latitude) weights, in float64 (files often store float32 coordinates). The first differs a little from the other two because
+    cos(lat) is the area of a cell centred on `lat` only for a regular grid; compare with a tolerance."""
+    import uxarray as ux
+    a = a.sortby(lat).transpose(lat, lon).astype("float64")
+    grid = ux.Grid.from_structured(lon=a[lon].values, lat=a[lat].values)
+    area = grid.face_areas.values
+    v = a.values.ravel()
+    ok = np.isfinite(v)
+    m_ux = float((area[ok] * v[ok]).sum() / area[ok].sum())
+    w = np.cos(np.deg2rad(a[lat].astype("float64")))
+    m_xr = float(a.weighted(w).mean())
+    wv = np.broadcast_to(w.values[:, None], a.shape)
+    good = np.isfinite(a.values)
+    m_np = float((np.where(good, a.values, 0) * wv).sum() / (wv * good).sum())
+    return m_ux, m_xr, m_np

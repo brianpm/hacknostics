@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (213 done, 27 deferred, 947 to do, 118 skipped of 1305)
+## Progress  (221 done, 27 deferred, 939 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -62,6 +62,11 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [conLev_4](https://www.ncl.ucar.edu/Applications/contourLev.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
 | ✅ [conLev_5](https://www.ncl.ucar.edu/Applications/contourLev.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
 | ✅ [conLev_6](https://www.ncl.ucar.edu/Applications/contourLev.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
+| ✅ [conOncon_1](https://www.ncl.ucar.edu/Applications/conOncon.shtml) | P | zonal-mean pres/hgt section, no UXarray tier; log-p axis assumed |
+| ✅ [conOncon_2](https://www.ncl.ucar.edu/Applications/conOncon.shtml) | P | SST fill + OLR lines on two grids; centred-180 map, tick labels shifted |
+| ✅ [conOncon_3](https://www.ncl.ucar.edu/Applications/conOncon.shtml) | P | polar U fill + V lines; blwhre -> BlWhRe assumed |
+| ✅ [conOncon_5](https://www.ncl.ucar.edu/Applications/conOncon.shtml) | P | spaghetti 5500 gpm: the 19 maps are Feb 1958-1976 |
+| ✅ [conOncon_6](https://www.ncl.ucar.edu/Applications/conOncon.shtml) | P | contour.cdf two times + legend; dash pattern 12 not looked up |
 | ✅ [coneff_1](https://www.ncl.ucar.edu/Applications/coneff.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
 | ✅ [coneff_2](https://www.ncl.ucar.edu/Applications/coneff.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
 | ✅ [coneff_3](https://www.ncl.ucar.edu/Applications/coneff.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
@@ -159,6 +164,9 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ⏸ [mpas_7](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [mpas_8](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [mpas_9](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ✅ [overlay_1](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | T fill + U lines at 501 hPa (NCL {500} = nearest level); better swaps roles |
+| ✅ [overlay_2](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | same picture as overlay_1 in one NCL call; better: U shaded diverging, T lines |
+| ✅ [overlay_3](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | second map drawn on first; better: side-by-side panels |
 | ✅ [panel_1](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_2](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_3](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
