@@ -59,12 +59,13 @@ def runave(x, n):
     return out
 
 
-def area_mean_tiers(a: xr.DataArray, lat="lat", lon="lon"):
+def area_mean_tiers(a: xr.DataArray, lat="lat", lon="lon", uneven_lat=False):
     """Area-weighted mean of a (lat, lon) field, skipping NaNs, three ways: (UXarray, xarray, numpy).
 
     UXarray: true face areas of the structured grid (`Grid.from_structured`, which also handles Gaussian latitudes), weighted by hand so that NaNs are skipped.
     xarray / numpy: cos(latitude) weights, in float64 (files often store float32 coordinates). The first differs a little from the other two because
-    cos(lat) is the area of a cell centred on `lat` only for a regular grid; compare with a tolerance."""
+    cos(lat) is the area of a cell centred on `lat` only for a regular grid; compare with a tolerance. For a grid whose latitude spacing varies
+    (an ocean model's Mercator-like rows, say) pass `uneven_lat=True`: the xarray and numpy weights then include the row height, cos(lat) * dlat."""
     import uxarray as ux
     a = a.sortby(lat).transpose(lat, lon).astype("float64")
     grid = ux.Grid.from_structured(lon=a[lon].values, lat=a[lat].values)
@@ -73,6 +74,8 @@ def area_mean_tiers(a: xr.DataArray, lat="lat", lon="lon"):
     ok = np.isfinite(v)
     m_ux = float((area[ok] * v[ok]).sum() / area[ok].sum())
     w = np.cos(np.deg2rad(a[lat].astype("float64")))
+    if uneven_lat:
+        w = w * np.gradient(np.deg2rad(a[lat].values.astype("float64")))
     m_xr = float(a.weighted(w).mean())
     wv = np.broadcast_to(w.values[:, None], a.shape)
     good = np.isfinite(a.values)

@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (225 done, 27 deferred, 935 to do, 118 skipped of 1305)
+## Progress  (232 done, 27 deferred, 928 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -168,12 +168,19 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [overlay_2](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | same picture as overlay_1 in one NCL call; better: U shaded diverging, T lines |
 | ✅ [overlay_3](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | second map drawn on first; better: side-by-side panels |
 | ✅ [panel_1](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [panel_12](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | two panels, two labelbars via subfigures; NCL S levels (+-0.001) don't fit data, reproduced and flagged |
 | ✅ [panel_13](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | contour+vector maps paneled; CurlyVector replaced by quiver; contours use full grid, vectors every 4th |
+| ✅ [panel_14](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | XY profiles + sections via add_axes; no UXarray tier (profiles/sections); lon 180/270 tie noted |
+| ✅ [panel_15](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | panel_two_sets as subfigures; shared scale in better plot |
+| ✅ [panel_16](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 stacked maps, common labelbar and caption; u,v diverging in better plot |
+| ✅ [panel_18](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | two sets with own colour tables; TS.cam3 from Shea's dir; NCL's 1999 label is Jan 2000 |
+| ✅ [panel_19](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | panel XF/YF adjustment via set_position; 180-centred map ticks shifted |
 | ✅ [panel_2](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_20](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | XY plus map panel placed with add_axes (vp* to fractions); better plot uses GridSpec |
 | ✅ [panel_3](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_4](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_5](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [panel_6](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 4 polar ocean maps; uneven-lat weights (uneven_lat) in tiers; better plot shares scale per row |
 | ✅ [panel_7](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 stacked maps, hatch via contourf(hatches); NCL patterns 3/17 approximated |
 | ✅ [panel_8](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 2x2 shaded-contour panel; tick trimming via tick_params; hatches approximate NCL patterns |
 | ✅ [regress_1](https://www.ncl.ucar.edu/Applications/regress.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
