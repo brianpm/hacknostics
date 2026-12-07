@@ -25,6 +25,16 @@ SOURCES = [
     "https://www.ncl.ucar.edu/Applications/Data/asc/",
 ]
 FILES = {  # name -> sha256 (None = not pinned yet)
+    "MPAS_FalkoJudt_dyamond_1_30km_x1.655362.grid_subset.nc": "92e9da761cbb9b75f61f8b2286efdc5e74cab2967ff4ca5e14f74aace920a48d",
+    "h_avg_Y0191_D000.00.nc": "1a184981e1b9a5af9682dd5186186653d0e35c5ed31e80035983c3d29c39ab0f",
+    "ipoind_8yrTrend.asc": "8dc78796ef8aa23776a668cc6b31b201db21e329de262cf64f0e3ccc0e3c743b",
+    "law_school_15.txt": "e99bd5dfd7cc21ae73b518e3cf4cec3afcf318183746bace32474e479962d1e3",
+    "law_school_82.txt": "96831baaaaff737ba9984da864921432714988b51c52600a20a4fe829a74fbd1",
+    "regress_1.txt": "792440abcfef153b7b47d1110336276c9bb38ef54ca1120878c2d5e3b2adba5d",
+    "sst8292a.nc": "4bfbb711bf1c351f8f9771962e6dc64038e2879ccc1c8da009a842d4a5ee2551",
+    "triangular_grid_ICON.nc": "d9d9afaab9cb273904ae788a4a34ae1a78b8ff8c97a917b28b622a4cfa073e74",
+    "tsind_8yrTrend.asc": "16ee8c8ba2140e009c0588776b23bbbda2908cef77f73dee30e824df6dfb04cb",
+    "xy.asc": "713b914d86771e6799d2f5d4c1238e7c07be1e1a5ea8e9974b0f7c30ef4efdce",
     "b003_TS_200-299.nc": "26a3b2a6ff0518e4f31a87d92938d6c24715c0fb95e12c32cf2433f14defce2f",
     "soi.nc": "db9d510a1754cd93809fe0e59cbd63e5d84cf9afb8d1bf46231558c2022041c5",
     "xieArkin-T42.nc": "3bac3b85943cc1f07d8a30295d2f880087945f38d11ca64d61e1c0434c90377f",

@@ -1,6 +1,6 @@
 # Working notes: NCL → Python examples
 
-Last updated 2026-12-07. Everything needed to continue on any machine is in this repo.
+Last updated 2026-12-07. 200 examples done; all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
 
 ## Goal (the user's words, condensed)
 Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/) to Python, systematically.
@@ -8,6 +8,7 @@ Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/)
 - Tabular examples: **pandas and polars** as well as numpy/xarray.
 - Plot with **matplotlib** (primary); **plotly** only for simple plots, for exposure.
 - Each figure twice: one that looks *very* like NCL, one that is **better** (colour, labels, data-ink), with the reasons written down.
+- 2026-12-07: asked to do the regridding examples and continue to at least 200 (reached).
 - Standing permission: keep doing examples and commit each (or each small family) on `main`. If one takes more effort than expected, note it, set it aside, move on. Pushing was not part of that permission.
 
 ## Set up on a new machine
@@ -60,7 +61,9 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 ## Helpers
 - `hackn.data`: `fetch`, `open_dataset`, `open_etopo5`.
 - `hackn.ncl_style`: `ncl_style()`, `ncl_titles`, `lat_formatter`, `lon_formatter`, `ncl_palette`, `ncl_labelbar`, `ncl_map_ticks`.
-- `hackn.maps`: `ncl_contour_map`, `map_with_zonal`, `match_height`, `ux_cells`, `tri_contourf`.
+- `hackn.maps`: `ncl_contour_map`, `map_with_zonal`, `match_height`, `ux_cells`, `tri_contourf`, `cyclic`, `geo`, `to_ux`.
+- `hackn.contour`: `nice_levels`, `lines`, `shade` (pattern fill), `pressure_axis`.
+- `hackn.regrid`: `gauss_lat`, `spectral` (g2gsh/g2fsh/f2fsh/f2gsh), `conservative`; self-check: `python -m hackn.regrid`.
 - `hackn.ncl_funcs`: `lat_weights`, `wgt_areaave`, `yyyymm_to_yyyyfrac`, `runave`, `hist_counts_pd`, `hist_counts_pl`.
 
 ## Lessons learned
@@ -70,6 +73,15 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 - `Grid.from_topology(node_lon=, node_lat=, face_node_connectivity=, fill_value=-1)`; NCL/Fortran connectivity counts from 1, so subtract 1.
 - Node → face: `topological_mean(destination="face")`. Draw cells with `to_polycollection()` (see `ux_cells`).
 - `zonal_mean(lat=...)` returns a plain DataArray with dim `latitudes`. `weighted_mean()` uses face areas.
+
+**Batching**
+- Families of near-identical NCL scripts were written from one throwaway generator per batch. The committed `.py` files are the source of truth; edit those.
+- Screen data availability first (HEAD requests against the sources in `hackn.data`); about 600 short scripts still have all their data.
+- Review figures as a contact sheet. Many examples in the 2026-12-07 batches were checked only by running them, not by eye.
+
+**Regridding**
+- UXarray has bilinear / nearest / IDW remapping, no conservative or spectral. Its bilinear is poor outside the source latitude range.
+- `linint2(..., True, ...)` is cyclic; xarray `interp` is not (wrap a column first).
 
 **NCL vs Python**
 - `runave` with even n is centred half a step right of pandas `rolling(center=True)`.
@@ -81,6 +93,8 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 - Triangles crossing the date line must be masked.
 - cartopy `quiver(..., regrid_shape=)` silently drops points given as longitudes 180..360: wrap to -180..180 first.
 - A circular polar boundary needs a densely sampled path (`Path.unit_circle()` comes out as a polygon).
+- cartopy draws streaks for a global Gnomonic map; restrict its extent.
+- Natural Earth 50m admin-1 lacks Mexican states (use 10m).
 - `streamplot` on a polar projection can leave a gap along the 180 meridian (seen in `stream_4`, not fixed).
 - NCL curly vectors have no matplotlib equivalent: use straight arrows and say so.
 - UXarray `zonal_mean` on a Gaussian grid differs from the row mean by ~0.014 K on a few rows.
@@ -95,15 +109,14 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 Per-row reasons are in `catalog.csv`. Summary:
 - **Data missing** (404 on NCL site and geocat-datafiles): `xy_4`, `xy_33`, `mpas_2`..`mpas_11`, `icon_2/3/5/6`, `topo_3`..`topo_9`, `topo_raster_7`. Filenames: `util/find_missing_data.py`.
 - **Needs large/many files**: `xy_18`.
-- **Needs a method decision**: `wind_1`, `wind_3` (spectral divergence: windspharm or geocat), `xy_8`, `xy_9` (NCL `specx_anal`; `scipy.signal.welch` is not identical).
+- **Needs a method decision**: `wind_1`, `wind_3` (spectral divergence: `hackn.regrid` could be extended, or windspharm), `xy_8`, `xy_9` (NCL `specx_anal`; `scipy.signal.welch` is not identical).
 - **Effort**: `climo_1` (seasonal runave, t-test, stippling), `zonal_8` (low value).
 - Also skipped without a catalog entry: `bar_5`, `bar_11/12/13/15/17/18/22` (extra data or custom labelbar/polygon code), most `bar_horz_*`, `mask_7`.
 
 ## Possible next work
-1. Re-run all examples from a clean cache (suggested, not yet approved or done).
-2. Fill the data gaps: use `$HACKN_DATA`; or NOAA ETOPO files; or new UXarray examples around geocat's 30 km MPAS subset (`netcdf_files/MPAS/FalkoJudt/...`) and `triangular_grid_ICON.nc` (these would not be translations of NCL's plots).
-3. Regridding family (`ESMF_regrid_*`, `regrid_*`): UXarray remapping.
-4. Remaining zonal-adjacent and map families: `vert_*`, `dev_2`, `vector_1/2/5+`, `stream_2/3/5`, `panel_6+`, `mask_4+`, `minmax_*`, `trimesh_2/5` (need `ctnccl.nc`).
-5. Housekeeping: nbstripout git filter, re-triage tiers, pytest runner.
-
-Open question to the user: which of 1-3 first.
+1. Re-run everything from an empty data cache and a fresh clone (not done).
+2. Compare figures with the NCL gallery images (not done systematically).
+3. Fill the data gaps with `$HACKN_DATA` (`util/find_missing_data.py`), NOAA ETOPO files, or geocat's MPAS/ICON files.
+4. Families not started, with data available: color, colormap, panel_6+, overlay, polyg, leg, annotate, mapgrid, mptick, tm, taylor, rose, pdf, table, spec, skewt, barb, veceff, conOncon, conwomap, filters, interp1d.
+5. Skipped within started families: `maponly_10/15/20/25/28/30` (counties, climate divisions, shapefile), `regrid_5`-style ESMF scripts needing missing SCRIP files, `regress_5` (missing data), `conLev_3`, `conLab_6`.
+6. Housekeeping: nbstripout git filter, re-triage tiers, pytest runner.
