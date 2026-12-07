@@ -17,6 +17,7 @@ SOURCES = [
 ]
 FILES = {  # name -> sha256 (None = not pinned yet)
     "b003_TS_200-299.nc": "26a3b2a6ff0518e4f31a87d92938d6c24715c0fb95e12c32cf2433f14defce2f",
+    "soi.nc": "db9d510a1754cd93809fe0e59cbd63e5d84cf9afb8d1bf46231558c2022041c5",
     "uv300.nc": "ce36d7b097d426ce7e0b1da32f1a58473c5185474a86cef591ab01152602d13d",
 }
 

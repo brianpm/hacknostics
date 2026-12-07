@@ -16,3 +16,9 @@ def wgt_areaave(x: xr.DataArray, wgty=None, wgtx=1.0, lat="lat", lon="lon") -> x
     out = x.weighted(w).mean((lat, lon))
     out.attrs = x.attrs
     return out
+
+
+def yyyymm_to_yyyyfrac(yyyymm, mon_offset=0.0):
+    """NCL yyyymm_to_yyyyfrac: 188003 -> 1880 + (3 - 1 + mon_offset)/12 (0 = start of month, 0.5 = mid)."""
+    d = np.asarray(yyyymm).astype(int)
+    return d // 100 + ((d % 100) - 1 + mon_offset) / 12
