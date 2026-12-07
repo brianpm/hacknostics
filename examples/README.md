@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (37 done, 9 deferred, 1141 to do, 118 skipped of 1305)
+## Progress  (38 done, 8 deferred, 1141 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -52,9 +52,9 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [xy_2](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | examples/ncl_examples/plot_types/xy_2 |
 | ✅ [xy_24](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | fill between curves; above/below pairing assumed |
 | ✅ [xy_25](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | twin axes + extra curve |
-| ⏸ [xy_28](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs wind_hourly.txt (ASCII); check availability |
+| ✅ [xy_28](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | hodograph; ascii free-format read; wind_hourly.txt from geocat-datafiles ascii_files |
 | ✅ [xy_3](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | profile, reversed axis, dashes; atmos.nc |
-| ⏸ [xy_33](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs expl_33.txt (ASCII); check availability |
+| ⏸ [xy_33](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | expl_33.txt is 404 on the NCL site and in geocat-datafiles |
 | ✅ [xy_35](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | opacity panel |
 | ✅ [xy_36](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | multiple x ref lines |
 | ⏸ [xy_4](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs AtmJan360.nc, which is 404 on both the NCL site and geocat-datafiles |

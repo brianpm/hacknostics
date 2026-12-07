@@ -13,6 +13,7 @@ import xarray as xr
 CACHE = pooch.os_cache("hacknostics")
 SOURCES = [
     "https://github.com/NCAR/geocat-datafiles/raw/main/netcdf_files/",
+    "https://github.com/NCAR/geocat-datafiles/raw/main/ascii_files/",
     "https://www.ncl.ucar.edu/Applications/Data/cdf/",
 ]
 FILES = {  # name -> sha256 (None = not pinned yet)
@@ -22,6 +23,7 @@ FILES = {  # name -> sha256 (None = not pinned yet)
     "atmos.nc": "0ba3de88f5483aa3852689e3818629ba761e4553343672b9d993956ca89d5472",
     "Jsst.nc": "bdb9b34bca8956b0beb24753e276b4594189ef746a1e7bc8c096932480fa83f7",
     "TestData.xy3.nc": "eac5f3b38c3db60a20ca79f0971d73d0a7abd4467d36a438184c31fb4b0eeaa7",
+    "wind_hourly.txt": "e73a2f483714b1edcc3ed076f4f414775a92918fd4d2afb54278b23a9b8b35f0",
     "uv300.nc": "ce36d7b097d426ce7e0b1da32f1a58473c5185474a86cef591ab01152602d13d",
 }
 
