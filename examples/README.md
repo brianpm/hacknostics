@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (221 done, 27 deferred, 939 to do, 118 skipped of 1305)
+## Progress  (225 done, 27 deferred, 935 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -168,10 +168,14 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [overlay_2](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | same picture as overlay_1 in one NCL call; better: U shaded diverging, T lines |
 | ✅ [overlay_3](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | second map drawn on first; better: side-by-side panels |
 | ✅ [panel_1](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [panel_13](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | contour+vector maps paneled; CurlyVector replaced by quiver; contours use full grid, vectors every 4th |
 | ✅ [panel_2](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [panel_20](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | XY plus map panel placed with add_axes (vp* to fractions); better plot uses GridSpec |
 | ✅ [panel_3](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_4](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_5](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [panel_7](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 stacked maps, hatch via contourf(hatches); NCL patterns 3/17 approximated |
+| ✅ [panel_8](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 2x2 shaded-contour panel; tick trimming via tick_params; hatches approximate NCL patterns |
 | ✅ [regress_1](https://www.ncl.ucar.edu/Applications/regress.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
 | ⏸ [regress_5](https://www.ncl.ucar.edu/Applications/regress.shtml) | C | KENTUCKY.TXT not available |
 | ✅ [regress_6](https://www.ncl.ucar.edu/Applications/regress.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
