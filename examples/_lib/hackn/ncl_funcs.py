@@ -81,3 +81,21 @@ def area_mean_tiers(a: xr.DataArray, lat="lat", lon="lon", uneven_lat=False):
     good = np.isfinite(a.values)
     m_np = float((np.where(good, a.values, 0) * wv).sum() / (wv * good).sum())
     return m_ux, m_xr, m_np
+
+
+def generate_2d_array(mlow, mhigh, dmin, dmax, seed, shape):
+    """A smooth random field of highs and lows scaled to span exactly [dmin, dmax]; stand-in for NCL's `generate_2d_array`.
+
+    `mlow`..`mhigh` is the range for the number of highs (and of lows); `seed` makes it repeatable; `shape` is (ny, nx).
+    NCL's generator cannot be reproduced, so the pictures look similar in kind but are not the same numbers."""
+    rng = np.random.default_rng(seed)
+    mlow, mhigh = sorted((int(mlow), int(mhigh)))
+    ny, nx = shape
+    y, x = np.mgrid[0:ny, 0:nx] / np.array([ny - 1, nx - 1]).reshape(2, 1, 1)
+    z = np.zeros(shape)
+    for sign in (1, -1):
+        for _ in range(int(rng.integers(mlow, mhigh + 1))):
+            cx, cy = rng.uniform(0, 1, 2)
+            width = rng.uniform(0.05, 0.15)
+            z += sign * rng.uniform(0.5, 1.0) * np.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * width ** 2))
+    return dmin + (dmax - dmin) * (z - z.min()) / (z.max() - z.min())

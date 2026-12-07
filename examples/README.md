@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (232 done, 27 deferred, 928 to do, 118 skipped of 1305)
+## Progress  (238 done, 27 deferred, 922 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -173,10 +173,16 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [panel_14](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | XY profiles + sections via add_axes; no UXarray tier (profiles/sections); lon 180/270 tie noted |
 | ✅ [panel_15](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | panel_two_sets as subfigures; shared scale in better plot |
 | ✅ [panel_16](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 stacked maps, common labelbar and caption; u,v diverging in better plot |
+| ✅ [panel_17](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | two sets of Lambert maps on synthetic data (hackn.ncl_funcs.generate_2d_array, not NCL's numbers); subfigures |
 | ✅ [panel_18](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | two sets with own colour tables; TS.cam3 from Shea's dir; NCL's 1999 label is Jan 2000 |
 | ✅ [panel_19](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | panel XF/YF adjustment via set_position; 180-centred map ticks shifted |
 | ✅ [panel_2](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_20](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | XY plus map panel placed with add_axes (vp* to fractions); better plot uses GridSpec |
+| ✅ [panel_21](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | analytic vortex tendency, 3 tiers (loops/numpy/xarray); common axis labels; no random data |
+| ✅ [panel_22](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | two panel columns with own titles and labelbars; synthetic data |
+| ✅ [panel_23](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 12 abutting plots with shared axes; synthetic data; uses nice_mnmxintvl |
+| ✅ [panel_24](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | XY panel; gsnPanelScalePlotIndex emulated by label margin; seeded random |
+| ✅ [panel_26](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 9 Aitoff maps, 3 colormaps, row labelbars; seeded random |
 | ✅ [panel_3](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_4](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_5](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |

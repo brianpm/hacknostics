@@ -1,6 +1,6 @@
 # Working notes: NCL → Python examples
 
-Last updated 2026-12-07. 231 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
+Last updated 2026-12-07. 237 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20, panel_17,21,22,23,24,26); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
 
 ## Goal (the user's words, condensed)
 Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/) to Python, systematically.
@@ -60,7 +60,7 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 - Tiers must be *checked against each other* with assertions. Where they legitimately differ (area vs Gaussian weights, coarsened grid), say why and use an honest tolerance.
 - A single column or profile gets no UXarray tier. Say why in the notebook.
 - Never claim in a notebook what the code does not show. State assumptions (missing units, unverified NCL defaults, approximated colour tables or dash patterns).
-- NCL `rand`/`random_*` cannot be reproduced: use a seeded numpy generator and say so.
+- NCL `rand`/`random_*` cannot be reproduced: use a seeded numpy generator and say so. `generate_2d_array` has a stand-in, `hackn.ncl_funcs.generate_2d_array(mlow, mhigh, dmin, dmax, seed, shape)` (smooth random highs/lows spanning exactly [dmin, dmax]); notebooks using it say the numbers are not NCL's.
 - Add to `hackn` only when a second example needs it.
 - Notebooks are committed without outputs. `nbstripout` is in the env but not installed as a git filter.
 
@@ -71,7 +71,7 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 - `hackn.contour`: `nice_levels`, `nice_mnmxintvl` (written from NCL's docs, unverified), `lines`, `shade` (pattern fill), `pressure_axis`.
 - `hackn.regrid`: `gauss_lat`, `spectral` (g2gsh/g2fsh/f2fsh/f2gsh), `conservative`; self-check: `python -m hackn.regrid`.
 - `hackn.vectors`: `line_arrows` (NCL line arrows, head scales with length), `fill_arrows` (NCL filled-arrow shape fractions, approximate); both work in data units, so use `aspect="equal"` or the angles are wrong.
-- `hackn.ncl_funcs`: `area_mean_tiers(a)` (UXarray face areas / xarray / numpy area-weighted mean, NaN-aware, returns the three numbers), `lat_weights`, `wgt_areaave`, `yyyymm_to_yyyyfrac`, `runave`, `hist_counts_pd`, `hist_counts_pl`.
+- `hackn.ncl_funcs`: `generate_2d_array`, `area_mean_tiers(a)` (UXarray face areas / xarray / numpy area-weighted mean, NaN-aware, returns the three numbers), `lat_weights`, `wgt_areaave`, `yyyymm_to_yyyyfrac`, `runave`, `hist_counts_pd`, `hist_counts_pl`.
 
 ## Lessons learned
 **UXarray**
