@@ -56,6 +56,8 @@ FILES = {  # name -> sha256 (None = not pinned yet)
     "T2m_1x1.nc": "476595f25b04156194316a49ad1eb16797726e63a4df7c77eb32131adcc97966",
     "TEST.TRMM_3B43V6_CLM.1998-2005.nc": "2446b359444619fa772f3b86fcc0d08a70f65c2def7030d27499af9f0537b742",
     "MPASOcean60km.nc": "7058fbaeed25986aff41c9c22d74e61c4a3613db609b6eada079810245eb54d0",  # from D. Shea's MPAS/MPASOcean60km.nc.gz (not on the NCL site)
+    "ETOPO2_GLOBAL_2_ELEVATION.nc": "73fd2aa788d3baaf2c3a59cd99f6b7ede9b0e08035cf9f6417a5f733782930bd",  # from D. Shea's netCDF_Misc/*.nc.gz
+    "ETOPO1_Bedrock.nc": "d024e29c42dbe715760f3e75edf7c2dbdfef9b608f233b94f7244b4df47bd90b",  # grid-registered ETOPO1 (NCL uses the cell-registered ETOPO1_Bed_c_gmt4.grd.nc); from D. Shea's netCDF_Misc/*.nc.gz
     "uv300.nc": "ce36d7b097d426ce7e0b1da32f1a58473c5185474a86cef591ab01152602d13d",
 }
 

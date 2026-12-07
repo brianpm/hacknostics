@@ -1,6 +1,6 @@
 # Working notes: NCL → Python examples
 
-Last updated 2026-12-07. 200 examples done; all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
+Last updated 2026-12-07. 205 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
 
 ## Goal (the user's words, condensed)
 Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/) to Python, systematically.
@@ -25,6 +25,11 @@ export HACKN_DATA=/path/one:/path/two          # searched recursively; fish: set
 python util/find_missing_data.py /path/one     # which blocked examples this machine can now do
 ```
 Pin the sha256 of any new file in `FILES` (`examples/_lib/hackn/data.py`). A local file that differs from its pin only warns.
+**Dennis Shea's directories (NCAR CGD machines)** hold much of the data that is gone from the web: `/home/shea`, `/project/cas/shea` (520 GB), `/fs/cgd/data0/shea`.
+Many files are **gzipped** (`name.nc.gz`), so `find_missing_data.py` (exact names) misses them: search a file listing with partial names (`find ... -printf '%s\t%p\n'`), then `gunzip -c` a copy into a data
+folder of your own (e.g. `~/hackn_data`; never write into Shea's tree) and point `$HACKN_DATA` at that. Found this way, 2026-12-07: `MPASOcean60km.nc` (`MPAS/`), `ETOPO2_GLOBAL_2_ELEVATION.nc` and `ETOPO1_Bedrock.nc` (`netCDF_Misc/`).
+Still not found there by exact or partial name: `AtmJan360`, `expl_33`, `slpNCEP`, `TREFHT.B06.*`, `jones_glob_ann_2002`, `gw.nc`, ICON `DIV850*` and `MRWB4N6_DOM*_VOR*`, MPAS `x1.2621442*`, `init.nc`, `diag.*`, `EarthMap_2500x1250`, `Poland_map_and_levels`, the WRF `wrfout_d01_2003-07-15_00:00:00`.
+Leads not yet used: `/project/cas/shea/MaxPlanck/DWD/MRWB4N6_R2B04L19_0001.nc` (an ICON file, not the one NCL names), `/project/cas/shea/MPAS/{mpas.sample.nc,MPAS.sample_subset.nc}` (1.2 and 6.7 GB), many `wrfout_*` files under `/project/cas/shea/WRF`.
 Avoid pointing HACKN_DATA at a huge tree: it is walked on every fetch. Generic names (`init.nc`, `gw.nc`) can match the wrong file, so check contents.
 
 ## Layout and workflow
@@ -61,8 +66,8 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 ## Helpers
 - `hackn.data`: `fetch`, `open_dataset`, `open_etopo5`.
 - `hackn.ncl_style`: `ncl_style()`, `ncl_titles`, `lat_formatter`, `lon_formatter`, `ncl_palette`, `ncl_labelbar`, `ncl_map_ticks`.
-- `hackn.maps`: `ncl_contour_map`, `map_with_zonal`, `match_height`, `ux_cells`, `tri_contourf`, `cyclic`, `geo`, `to_ux`.
-- `hackn.contour`: `nice_levels`, `lines`, `shade` (pattern fill), `pressure_axis`.
+- `hackn.maps`: `ncl_contour_map`, `map_with_zonal`, `match_height`, `ux_cells`, `tri_contourf`, `cyclic`, `geo`, `to_ux`, `mpas_to_ux` (MPAS mesh file → UXarray grid).
+- `hackn.contour`: `nice_levels`, `nice_mnmxintvl` (written from NCL's docs, unverified), `lines`, `shade` (pattern fill), `pressure_axis`.
 - `hackn.regrid`: `gauss_lat`, `spectral` (g2gsh/g2fsh/f2fsh/f2gsh), `conservative`; self-check: `python -m hackn.regrid`.
 - `hackn.ncl_funcs`: `lat_weights`, `wgt_areaave`, `yyyymm_to_yyyyfrac`, `runave`, `hist_counts_pd`, `hist_counts_pl`.
 
@@ -98,6 +103,12 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 - `streamplot` on a polar projection can leave a gap along the 180 meridian (seen in `stream_4`, not fixed).
 - NCL curly vectors have no matplotlib equivalent: use straight arrows and say so.
 - UXarray `zonal_mean` on a Gaussian grid differs from the row mean by ~0.014 K on a few rows.
+- MPAS `verticesOnCell` is padded to `maxEdges` with junk, not zeros: cut each row at `nEdgesOnCell` (`mpas_to_ux`). Then UXarray's derived edges equal `verticesOnEdge` exactly.
+- `to_polycollection(periodic_elements="split")` draws cells across the date line without a seam.
+- `MPASOcean60km.nc` `ssh` has an area-weighted mean of 0 (an anomaly). Ocean cells only: the Mediterranean, Black Sea and Hudson Bay are holes.
+- The ETOPO1 file available is grid-registered (`ETOPO1_Bed_g_gmt4`), not NCL's cell-registered one; `topo_5` says so. The NCL `topo_4` window (110-155E) excludes New Zealand despite its description.
+- Float32 coordinates (ETOPO2): cast cos(lat) weights to float64 or xarray and numpy means differ at 1e-6.
+- A diverging map through white (`BrBG`) hides coastlines on topography; two ramps (`Blues_r` below 0, `terrain` above) joined by `TwoSlopeNorm` work.
 - `seam.nc` has duplicated element-edge nodes (7352 distinct of 9600).
 - `b003_TS_200-299.nc` and friends have invalid time units: `decode_times=False`.
 - The SOI series has NaNs; `y >= 0` / `y < 0` do not cover them.
@@ -107,7 +118,7 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 
 ## Deferred work
 Per-row reasons are in `catalog.csv`. Summary:
-- **Data missing** (404 on NCL site and geocat-datafiles): `xy_4`, `xy_33`, `mpas_2`..`mpas_11`, `icon_2/3/5/6`, `topo_3`..`topo_9`, `topo_raster_7`. Filenames: `util/find_missing_data.py`.
+- **Data missing** (404 on NCL site and geocat-datafiles, and not in Shea's directories; see above): `xy_4`, `xy_33`, `mpas_3`, `mpas_5`..`mpas_11`, `icon_2/3/5/6`, `topo_6`..`topo_9`, `topo_raster_7`. (`topo_6`, `topo_8` need ETOPO1/ETOPO2 *and* a shapefile or text file that is missing; `topo_7` needs the WRF file.) Filenames: `util/find_missing_data.py`.
 - **Needs large/many files**: `xy_18`.
 - **Needs a method decision**: `wind_1`, `wind_3` (spectral divergence: `hackn.regrid` could be extended, or windspharm), `xy_8`, `xy_9` (NCL `specx_anal`; `scipy.signal.welch` is not identical).
 - **Effort**: `climo_1` (seasonal runave, t-test, stippling), `zonal_8` (low value).

@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (202 done, 30 deferred, 955 to do, 118 skipped of 1305)
+## Progress  (205 done, 27 deferred, 955 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -196,9 +196,9 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [title_8](https://www.ncl.ucar.edu/Applications/title.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
 | ✅ [topo_1](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | see notebook |
 | ✅ [topo_2](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | see notebook |
-| ⏸ [topo_3](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
-| ⏸ [topo_4](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
-| ⏸ [topo_5](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
+| ✅ [topo_3](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | 2' ETOPO2 global; data from Shea's ETOPO2_GLOBAL_2_ELEVATION.nc.gz |
+| ✅ [topo_4](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | ETOPO2 zoom on Australia (window excludes NZ despite NCL text) |
+| ✅ [topo_5](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | ETOPO1 land/ocean panels; SUBSTITUTE data: grid-registered ETOPO1_Bedrock.nc from Shea, not NCL's cell-registered c_gmt4 file |
 | ⏸ [topo_6](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
 | ⏸ [topo_7](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
 | ⏸ [topo_8](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
