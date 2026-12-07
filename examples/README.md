@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (13 done, 3 deferred, 1171 to do, 118 skipped of 1305)
+## Progress  (17 done, 3 deferred, 1167 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -29,6 +29,10 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [box_1](https://www.ncl.ucar.edu/Applications/box.shtml) | C | examples/ncl_examples/plot_types/box_1 |
 | ⏸ [climo_1](https://www.ncl.ucar.edu/Applications/climo.shtml) | A | legacy: examples/ncl_to_python/climo_1.py; deferred: needs seasonal runave, decadal ttest, stipple overlay, NCL contour/labelbar helpers (do after a simpler map example); data slpNCEP.nc |
 | ✅ [climo_4](https://www.ncl.ucar.edu/Applications/climo.shtml) | A | examples/ncl_examples/plot_types/climo_4 (UXarray zonal_mean; ncl_palette/ncl_labelbar helpers) |
+| ✅ [histo_1](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
+| ✅ [histo_3](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
+| ✅ [histo_4](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
+| ✅ [histo_5](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
 | ⏸ [wind_1](https://www.ncl.ucar.edu/Applications/wind.shtml) | B | legacy: examples/ncl_to_python/wind_1.py; deferred: spectral divergence (uv2dvG/dv2uvg) needs windspharm or geocat; decide on spectral dependency first |
 | ⏸ [wind_3](https://www.ncl.ucar.edu/Applications/wind.shtml) | B | legacy: examples/ncl_to_python/wind_3.py; deferred: same spectral-wind dependency as wind_1 |
 | ✅ [xy_1](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | examples/ncl_examples/plot_types/xy_1 |

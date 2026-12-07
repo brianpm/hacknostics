@@ -22,3 +22,25 @@ def yyyymm_to_yyyyfrac(yyyymm, mon_offset=0.0):
     """NCL yyyymm_to_yyyyfrac: 188003 -> 1880 + (3 - 1 + mon_offset)/12 (0 = start of month, 0.5 = mid)."""
     d = np.asarray(yyyymm).astype(int)
     return d // 100 + ((d % 100) - 1 + mon_offset) / 12
+
+
+def hist_counts_pd(x, edges):
+    """Counts per bin with numpy's convention ([lo, hi) except the last bin, which is closed), via pandas."""
+    import pandas as pd
+    edges = np.asarray(edges, float)
+    e = edges.copy()
+    e[-1] = np.nextafter(e[-1], np.inf)
+    return pd.cut(pd.Series(x), bins=e, right=False).value_counts(sort=False).to_numpy()
+
+
+def hist_counts_pl(x, edges):
+    """Same as hist_counts_pd, via polars (its own `Series.hist` bins are (lo, hi], which differs on exact edges)."""
+    import polars as pl
+    edges = np.asarray(edges, float)
+    n = len(edges) - 1
+    s = pl.Series("x", np.asarray(x))
+    df = (pl.DataFrame({"i": pl.Series(edges).search_sorted(s, side="right") - 1, "x": s})
+          .filter((pl.col("x") >= edges[0]) & (pl.col("x") <= edges[-1]))
+          .with_columns(pl.col("i").clip(upper_bound=n - 1))
+          .group_by("i").len())
+    return pl.DataFrame({"i": np.arange(n, dtype=np.uint32)}).join(df, on="i", how="left").fill_null(0).sort("i")["len"].to_numpy()
