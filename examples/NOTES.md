@@ -27,9 +27,10 @@ python util/find_missing_data.py /path/one     # which blocked examples this mac
 Pin the sha256 of any new file in `FILES` (`examples/_lib/hackn/data.py`). A local file that differs from its pin only warns.
 **Dennis Shea's directories (NCAR CGD machines)** hold much of the data that is gone from the web: `/home/shea`, `/project/cas/shea` (520 GB), `/fs/cgd/data0/shea`.
 Many files are **gzipped** (`name.nc.gz`), so `find_missing_data.py` (exact names) misses them: search a file listing with partial names (`find ... -printf '%s\t%p\n'`), then `gunzip -c` a copy into a data
-folder of your own (e.g. `~/hackn_data`; never write into Shea's tree) and point `$HACKN_DATA` at that. Found this way, 2026-12-07: `MPASOcean60km.nc` (`MPAS/`), `ETOPO2_GLOBAL_2_ELEVATION.nc` and `ETOPO1_Bedrock.nc` (`netCDF_Misc/`).
+folder of your own (Brian's is `/project/amp/brianpm/hackn_data`, because `$HOME` is small; `/project/cas/brianpm` does not exist; never write into Shea's tree) and point `$HACKN_DATA` at that. Found this way, 2026-12-07: `MPASOcean60km.nc` (`MPAS/`), `ETOPO2_GLOBAL_2_ELEVATION.nc` and `ETOPO1_Bedrock.nc` (`netCDF_Misc/`).
 Still not found there by exact or partial name: `AtmJan360`, `expl_33`, `slpNCEP`, `TREFHT.B06.*`, `jones_glob_ann_2002`, `gw.nc`, ICON `DIV850*` and `MRWB4N6_DOM*_VOR*`, MPAS `x1.2621442*`, `init.nc`, `diag.*`, `EarthMap_2500x1250`, `Poland_map_and_levels`, the WRF `wrfout_d01_2003-07-15_00:00:00`.
-Leads not yet used: `/project/cas/shea/MaxPlanck/DWD/MRWB4N6_R2B04L19_0001.nc` (an ICON file, not the one NCL names), `/project/cas/shea/MPAS/{mpas.sample.nc,MPAS.sample_subset.nc}` (1.2 and 6.7 GB), many `wrfout_*` files under `/project/cas/shea/WRF`.
+Checked and **not usable** for `mpas_5`..`mpas_11` (2026-12-07): `/project/cas/shea/MPAS/README.files` says `mpas.sample.nc` and `MPAS.sample_subset.nc` were removed (they are not on disk); `/project/cas/shea/grid.nc` is a 6,048-cell MPAS grid with no `ter`; `MIRIN_ART/mpas_1024aq_5e14x1*.nc` is CAM output on the 40,962-point MPAS grid (no mesh topology). NCL needs a 2.6 M-cell (15 km) `init.nc` with `ter` and `diag.*` files; there is no 15 km, 3 km or mixed-resolution MPAS-Atmosphere file in Shea's trees.
+Other leads: `/project/cas/shea/MaxPlanck/DWD/MRWB4N6_R2B04L19_0001.nc` (an ICON file, not the one NCL names), many `wrfout_*` files under `/project/cas/shea/WRF`.
 Avoid pointing HACKN_DATA at a huge tree: it is walked on every fetch. Generic names (`init.nc`, `gw.nc`) can match the wrong file, so check contents.
 
 ## Layout and workflow
