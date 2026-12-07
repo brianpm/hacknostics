@@ -1,6 +1,6 @@
 # Working notes: NCL → Python examples
 
-Last updated 2026-12-07. 255 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20, panel_17,21,22,23,24,26, panel_9,10,11,27,28,29, panel_33,34,35, panel_30,36,37, panel_38,39,40, panel_41,42,43); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
+Last updated 2026-12-07. 260 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20, panel_17,21,22,23,24,26, panel_9,10,11,27,28,29, panel_33,34,35, panel_30,36,37, panel_38,39,40, panel_41,42,43, panel_15_old,trilbar_17,trilbar_18,5x2_33,old_34); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
 
 ## Goal (the user's words, condensed)
 Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/) to Python, systematically.
@@ -140,6 +140,7 @@ Per-row reasons are in `catalog.csv`. Summary:
 - **Data missing** (404 on NCL site and geocat-datafiles, and not in Shea's directories; see above): `xy_4`, `xy_33`, `mpas_3`, `mpas_5`..`mpas_11`, `icon_2/3/5/6`, `topo_6`..`topo_9`, `topo_raster_7`. (`topo_6`, `topo_8` need ETOPO1/ETOPO2 *and* a shapefile or text file that is missing; `topo_7` needs the WRF file.) Filenames: `util/find_missing_data.py`.
 - **Needs large/many files**: `xy_18`.
 - **Needs a method decision**: `wind_1`, `wind_3` (spectral divergence: `hackn.regrid` could be extended, or windspharm), `xy_8`, `xy_9` (NCL `specx_anal`; `scipy.signal.welch` is not identical).
+- **Deferred for missing data**: `panel_25` (apcp PRISM/refcst files), `panel_31` (EarthMap_2500x1250.nc), `panel_32` (aveSIC_*_rcp45 files), `panel_GWLs_Rain` (CORDEX CLMcom mean_INT_pr files); none are on the NCL or geocat servers or in Shea's tree.
 - **Effort**: `climo_1` (seasonal runave, t-test, stippling), `zonal_8` (low value).
 - Also skipped without a catalog entry: `bar_5`, `bar_11/12/13/15/17/18/22` (extra data or custom labelbar/polygon code), most `bar_horz_*`, `mask_7`.
 
@@ -147,6 +148,6 @@ Per-row reasons are in `catalog.csv`. Summary:
 1. Re-run everything from an empty data cache and a fresh clone (not done).
 2. Compare figures with the NCL gallery images (not done systematically).
 3. Fill the data gaps with `$HACKN_DATA` (`util/find_missing_data.py`), NOAA ETOPO files, or geocat's MPAS/ICON files.
-4. Families not started, with data available: color, colormap, remaining panel_* (15_old, 25, 31, 32, 5x2_33, GWLs_Rain, old_34, trilbar_17/18), remaining overlay and conOncon, polyg, leg, annotate, mapgrid, mptick, tm, taylor, rose, pdf, table, spec, skewt, conwomap, filters, interp1d.
+4. Families not started, with data available: color, colormap, remaining overlay and conOncon, polyg, leg, annotate, mapgrid, mptick, tm, taylor, rose, pdf, table, spec, skewt, conwomap, filters, interp1d.
 5. Skipped within started families: `maponly_10/15/20/25/28/30` (counties, climate divisions, shapefile), `ESMF_regrid_*` and `regrid_6-9, 12-17` (missing files; `regrid_10` has its data and is still to do), `regress_5` (missing data), `conLev_3`, `conLab_6`.
 6. Housekeeping: nbstripout git filter, re-triage tiers, pytest runner.

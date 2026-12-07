@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (256 done, 27 deferred, 904 to do, 118 skipped of 1305)
+## Progress  (261 done, 31 deferred, 895 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -174,6 +174,7 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [panel_13](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | contour+vector maps paneled; CurlyVector replaced by quiver; contours use full grid, vectors every 4th |
 | ✅ [panel_14](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | XY profiles + sections via add_axes; no UXarray tier (profiles/sections); lon 180/270 tie noted |
 | ✅ [panel_15](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | panel_two_sets as subfigures; shared scale in better plot |
+| ✅ [panel_15_old](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | same data as panel_15; page split by gsnPanelBottom/Top (figure fractions) |
 | ✅ [panel_16](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 stacked maps, common labelbar and caption; u,v diverging in better plot |
 | ✅ [panel_17](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | two sets of Lambert maps on synthetic data (hackn.ncl_funcs.generate_2d_array, not NCL's numbers); subfigures |
 | ✅ [panel_18](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | two sets with own colour tables; TS.cam3 from Shea's dir; NCL's 1999 label is Jan 2000 |
@@ -184,12 +185,15 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [panel_22](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | two panel columns with own titles and labelbars; synthetic data |
 | ✅ [panel_23](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 12 abutting plots with shared axes; synthetic data; uses nice_mnmxintvl |
 | ✅ [panel_24](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | XY panel; gsnPanelScalePlotIndex emulated by label margin; seeded random |
+| ⏸ [panel_25](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | data file(s) not available (not on NCL/geocat servers or in Shea's tree) |
 | ✅ [panel_26](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 9 Aitoff maps, 3 colormaps, row labelbars; seeded random |
 | ✅ [panel_27](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 9 maps of overlaid psl fill + hatched pcp, two labelbars; synthetic data |
 | ✅ [panel_28](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 60 small maps 10x6, raster fill, outer-only ticks; seeded random |
 | ✅ [panel_29](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | Alaska 6 models x 3 periods, 2 colour tables/labelbars; data from Shea's NCL_WKSHOP/ALASKA/Bennett (18 pinned files) |
 | ✅ [panel_3](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_30](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic bars; 4x8 map tiles with two overlaid bar charts |
+| ⏸ [panel_31](https://www.ncl.ucar.edu/Applications/panel.shtml) | A | data file(s) not available (not on NCL/geocat servers or in Shea's tree) |
+| ⏸ [panel_32](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | data file(s) not available (not on NCL/geocat servers or in Shea's tree) |
 | ✅ [panel_33](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | TS.cam3 Jan fields and differences; two subfigure sets (panel_two_sets) |
 | ✅ [panel_34](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic dummy data; two layouts of two-set panels (second frame saved as _ncl_2) |
 | ✅ [panel_35](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic data; three attached plots with shared labelbar (no UXarray tier: index grids) |
@@ -203,10 +207,15 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [panel_42](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | uv300 maps, 25% column gap, synthetic z-score inset with angled text |
 | ✅ [panel_43](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | like panel_42 with scale_values to [-2,2] (three-tier linearity check), NCV_jaisnd |
 | ✅ [panel_5](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [panel_5x2_33](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | panel_33 with a middle year: 3x2 fields + 2x2 differences |
 | ✅ [panel_6](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 4 polar ocean maps; uneven-lat weights (uneven_lat) in tiers; better plot shares scale per row |
 | ✅ [panel_7](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 stacked maps, hatch via contourf(hatches); NCL patterns 3/17 approximated |
 | ✅ [panel_8](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 2x2 shaded-contour panel; tick trimming via tick_params; hatches approximate NCL patterns |
 | ✅ [panel_9](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | NH polar NAO map + XY with above/below fill and weighted running mean; BlWhRe index offset assumed; nao.obs.nc pinned |
+| ⏸ [panel_GWLs_Rain](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | data file(s) not available (not on NCL/geocat servers or in Shea's tree) |
+| ✅ [panel_old_34](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic; 3x3 with two hand-built vertical labelbars spanning 1 and 2 rows |
+| ✅ [panel_trilbar_17](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic; Lambert maps with data in NDC viewport; triangle end caps (tiers show plot 4 has data below lowest level) |
+| ✅ [panel_trilbar_18](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | TS.cam3 two maps + diff, two sets; NCL 'Jan. 1999' label is Jan 2000 in data |
 | ✅ [regress_1](https://www.ncl.ucar.edu/Applications/regress.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
 | ⏸ [regress_5](https://www.ncl.ucar.edu/Applications/regress.shtml) | C | KENTUCKY.TXT not available |
 | ✅ [regress_6](https://www.ncl.ucar.edu/Applications/regress.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
