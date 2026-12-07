@@ -21,6 +21,7 @@ FILES = {  # name -> sha256 (None = not pinned yet)
     "xieArkin-T42.nc": "3bac3b85943cc1f07d8a30295d2f880087945f38d11ca64d61e1c0434c90377f",
     "atmos.nc": "0ba3de88f5483aa3852689e3818629ba761e4553343672b9d993956ca89d5472",
     "Jsst.nc": "bdb9b34bca8956b0beb24753e276b4594189ef746a1e7bc8c096932480fa83f7",
+    "TestData.xy3.nc": "eac5f3b38c3db60a20ca79f0971d73d0a7abd4467d36a438184c31fb4b0eeaa7",
     "uv300.nc": "ce36d7b097d426ce7e0b1da32f1a58473c5185474a86cef591ab01152602d13d",
 }
 

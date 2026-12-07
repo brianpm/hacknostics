@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (20 done, 4 deferred, 1163 to do, 118 skipped of 1305)
+## Progress  (23 done, 6 deferred, 1158 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -36,10 +36,15 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ⏸ [wind_1](https://www.ncl.ucar.edu/Applications/wind.shtml) | B | legacy: examples/ncl_to_python/wind_1.py; deferred: spectral divergence (uv2dvG/dv2uvg) needs windspharm or geocat; decide on spectral dependency first |
 | ⏸ [wind_3](https://www.ncl.ucar.edu/Applications/wind.shtml) | B | legacy: examples/ncl_to_python/wind_3.py; deferred: same spectral-wind dependency as wind_1 |
 | ✅ [xy_1](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | examples/ncl_examples/plot_types/xy_1 |
+| ✅ [xy_12](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | highlight part of a line; uv300.nc |
+| ✅ [xy_14](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | label a line |
 | ✅ [xy_2](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | examples/ncl_examples/plot_types/xy_2 |
 | ✅ [xy_3](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | profile, reversed axis, dashes; atmos.nc |
 | ⏸ [xy_4](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs AtmJan360.nc, which is 404 on both the NCL site and geocat-datafiles |
 | ✅ [xy_5](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | filled XY + polyline; soi.nc |
 | ✅ [xy_6](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | explicit x labels; Jsst.nc |
+| ✅ [xy_7](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | twinx dual axis; better = stacked panels; TestData.xy3.nc |
+| ⏸ [xy_8](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs NCL specx_anal (tapered/smoothed spectrum); scipy.signal.welch is similar but not identical. Do with xy_9 and other spectra |
+| ⏸ [xy_9](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | same specx_anal spectrum as xy_8; only the grid differs |
 
 Older, unorganized examples are described in [README_legacy.md](README_legacy.md).
