@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (23 done, 6 deferred, 1158 to do, 118 skipped of 1305)
+## Progress  (27 done, 6 deferred, 1154 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -33,11 +33,15 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [histo_3](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
 | ✅ [histo_4](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
 | ✅ [histo_5](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
+| ✅ [scatter_1](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | random_chi scatter; numpy/pandas/polars |
+| ✅ [scatter_4](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | runave + regline; added hackn.ncl_funcs.runave |
+| ✅ [scatter_9](https://www.ncl.ucar.edu/Applications/interp1d.shtml) | C | lspoly cubic; NCL evaluates the fit at y, we use x |
 | ⏸ [wind_1](https://www.ncl.ucar.edu/Applications/wind.shtml) | B | legacy: examples/ncl_to_python/wind_1.py; deferred: spectral divergence (uv2dvG/dv2uvg) needs windspharm or geocat; decide on spectral dependency first |
 | ⏸ [wind_3](https://www.ncl.ucar.edu/Applications/wind.shtml) | B | legacy: examples/ncl_to_python/wind_3.py; deferred: same spectral-wind dependency as wind_1 |
 | ✅ [xy_1](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | examples/ncl_examples/plot_types/xy_1 |
 | ✅ [xy_12](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | highlight part of a line; uv300.nc |
 | ✅ [xy_14](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | label a line |
+| ✅ [xy_17](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | fill between two curves |
 | ✅ [xy_2](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | examples/ncl_examples/plot_types/xy_2 |
 | ✅ [xy_3](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | profile, reversed axis, dashes; atmos.nc |
 | ⏸ [xy_4](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs AtmJan360.nc, which is 404 on both the NCL site and geocat-datafiles |

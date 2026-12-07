@@ -44,3 +44,16 @@ def hist_counts_pl(x, edges):
           .with_columns(pl.col("i").clip(upper_bound=n - 1))
           .group_by("i").len())
     return pl.DataFrame({"i": np.arange(n, dtype=np.uint32)}).join(df, on="i", how="left").fill_null(0).sort("i")["len"].to_numpy()
+
+
+def runave(x, n):
+    """NCL runave(x, n, 0): n-point running mean along a 1-D array, centred, NaN where the window does not fit.
+    For even n the window is i-(n/2-1) .. i+n/2 (NCL's convention; pandas' `rolling(n, center=True)` is shifted by one)."""
+    x = np.asarray(x, float)
+    out = np.full(x.shape, np.nan)
+    if n > len(x):
+        return out
+    v = np.convolve(x, np.ones(n) / n, mode="valid")        # v[s] = mean(x[s:s+n])
+    s0 = (n - 1) // 2
+    out[s0:s0 + len(v)] = v
+    return out
