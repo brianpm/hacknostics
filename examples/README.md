@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (51 done, 8 deferred, 1128 to do, 118 skipped of 1305)
+## Progress  (54 done, 22 deferred, 1111 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -44,10 +44,24 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [histo_4](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
 | ✅ [histo_5](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
 | ✅ [homme_1](https://www.ncl.ucar.edu/Applications/homme.shtml) | A | from_points delaunay; seam.nc has duplicate nodes (7352 distinct of 9600) |
+| ⏸ [icon_2](https://www.ncl.ucar.edu/Applications/icon.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ⏸ [icon_3](https://www.ncl.ucar.edu/Applications/icon.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ⏸ [icon_5](https://www.ncl.ucar.edu/Applications/icon.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ⏸ [icon_6](https://www.ncl.ucar.edu/Applications/icon.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ✅ [mask_1](https://www.ncl.ucar.edu/Applications/mask.shtml) | A | UXarray where / xarray / numpy; added ncl_map_ticks; better = uxarray polycollection on shared scale |
 | ✅ [mask_2](https://www.ncl.ucar.edu/Applications/mask.shtml) | A | land over contours; added hackn.maps |
 | ✅ [mask_3](https://www.ncl.ucar.edu/Applications/mask.shtml) | A | value-range mask; 3 tiers |
 | ✅ [mpas_1](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | UXarray from_points voronoi/delaunay; ConvexHull check; added tri_contourf |
+| ⏸ [mpas_10](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ⏸ [mpas_11](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ⏸ [mpas_2](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ⏸ [mpas_3](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ⏸ [mpas_4](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ⏸ [mpas_5](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ⏸ [mpas_6](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ⏸ [mpas_7](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ⏸ [mpas_8](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ⏸ [mpas_9](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ✅ [scatter_1](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | random_chi scatter; numpy/pandas/polars |
 | ✅ [scatter_4](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | runave + regline; added hackn.ncl_funcs.runave |
 | ✅ [scatter_9](https://www.ncl.ucar.edu/Applications/interp1d.shtml) | C | lspoly cubic; NCL evaluates the fit at y, we use x |
@@ -76,5 +90,8 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [xy_7](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | twinx dual axis; better = stacked panels; TestData.xy3.nc |
 | ⏸ [xy_8](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs NCL specx_anal (tapered/smoothed spectrum); scipy.signal.welch is similar but not identical. Do with xy_9 and other spectra |
 | ⏸ [xy_9](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | same specx_anal spectrum as xy_8; only the grid differs |
+| ✅ [zonal_1](https://www.ncl.ucar.edu/Applications/zonal.shtml) | A | UXarray zonal_mean / xarray / numpy |
+| ✅ [zonal_3](https://www.ncl.ucar.edu/Applications/zonal.shtml) | A | UXarray zonal_mean / xarray / numpy |
+| ✅ [zonal_7](https://www.ncl.ucar.edu/Applications/zonal.shtml) | A | UXarray zonal_mean / xarray / numpy |
 
 Older, unorganized examples are described in [README_legacy.md](README_legacy.md).

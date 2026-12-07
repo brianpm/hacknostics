@@ -54,3 +54,52 @@ def tri_contourf(ax, lon, lat, triangles, values, levels, colors, extend="both",
     span = np.ptp(lon[tri], axis=1)
     t = mtri.Triangulation(lon, np.asarray(lat), tri, mask=span > max_span)
     return ax.tricontourf(t, np.asarray(values), levels=levels, colors=colors, extend=extend, transform=ccrs.PlateCarree())
+
+
+def map_with_zonal(da, levels, colors, title, zonal_xlim=None, zonal_ref=None, zonal_ticks=None, left=None, right=None,
+                   label_stride=1, land=None, figsize=(10, 6), zonal_color="black"):
+    """NCL `gsnZonalMean` look: a filled-contour map with the zonal mean (value vs latitude) in a narrow panel on its right.
+    `da` is a regular (lat, lon) DataArray. Call inside `with ncl_style():`. Returns (fig, map_axes, zonal_axes)."""
+    import cartopy.crs as ccrs
+    import cartopy.feature as cfeature
+    import cartopy.util as cutil
+    import matplotlib.pyplot as plt
+    from .ncl_style import lat_formatter
+
+    cols = ncl_palette(colors, len(levels) + 1)
+    z, lon = cutil.add_cyclic_point(da.values, coord=da["lon"].values)
+    fig = plt.figure(figsize=figsize)
+    gs = fig.add_gridspec(1, 2, width_ratios=[1, 0.14], wspace=0.04)
+    ax = fig.add_subplot(gs[0], projection=ccrs.PlateCarree())
+    cf = ax.contourf(lon, da["lat"].values, z, levels=levels, colors=cols, extend="both", transform=ccrs.PlateCarree())
+    if land:
+        ax.add_feature(cfeature.LAND, facecolor=land, edgecolor="none", zorder=0)
+    ax.add_feature(cfeature.COASTLINE, lw=0.6, zorder=3)
+    ncl_map_ticks(ax, extent=(-180, 180, -90, 90))
+    ncl_titles(ax, main=title, left=left, right=right)
+    zax = fig.add_subplot(gs[1])
+    zm = da.mean("lon")
+    zax.plot(zm.values, da["lat"].values, color=zonal_color, lw=1)
+    if zonal_ref is not None:
+        zax.axvline(zonal_ref, color="black", lw=0.8, ls="--")
+    zax.set_ylim(-90, 90)
+    if zonal_xlim:
+        zax.set_xlim(*zonal_xlim)
+    if zonal_ticks is not None:
+        zax.set_xticks(zonal_ticks)
+    zax.yaxis.set_major_formatter(lat_formatter())
+    zax.set_yticks([-90, -60, -30, 0, 30, 60, 90])
+    zax.tick_params(labelleft=False, labelright=True, left=True, right=True, labelsize=9)
+    cb = ncl_labelbar(fig, ax, cf, levels, shrink=0.8)
+    for i, lab in enumerate(cb.ax.get_xticklabels()):
+        lab.set_visible(i % label_stride == 0)
+    match_height(fig, ax, zax)
+    return fig, ax, zax
+
+
+def match_height(fig, ax, side):
+    """Give `side` the same bottom and height as the map axes `ax`, so their latitude axes line up. Call last."""
+    fig.canvas.draw()
+    fig.set_layout_engine("none")
+    a, s = ax.get_position(), side.get_position()
+    side.set_position([s.x0, a.y0, s.width, a.height])
