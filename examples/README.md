@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (42 done, 8 deferred, 1137 to do, 118 skipped of 1305)
+## Progress  (45 done, 8 deferred, 1134 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -20,8 +20,11 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [ave_1](https://www.ncl.ucar.edu/Applications/ave.shtml) | A | examples/ncl_examples/data_analysis/ave_1 (template: UXarray/xarray/numpy, NCL + better plot, plotly) |
 | ✅ [bar_1](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | examples/ncl_examples/plot_types/bar_1 |
 | ✅ [bar_10](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | overlaid horizontal bars; better = dumbbell |
+| ✅ [bar_14](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | bars + twinx line |
 | ✅ [bar_16](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | stacked bars |
+| ✅ [bar_19](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | equal physical bar width across panels |
 | ✅ [bar_2](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | soi.nc bars; xarray/numpy/pandas/polars |
+| ✅ [bar_20](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | RGB/RGBA bar colours |
 | ✅ [bar_21](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | bar chart of binned counts |
 | ✅ [bar_3](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | bar width |
 | ✅ [bar_4](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | bar outline colour |
