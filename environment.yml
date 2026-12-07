@@ -1,0 +1,26 @@
+name: hacknostics
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - uxarray
+  - xarray
+  - numpy
+  - scipy
+  - pandas
+  - polars
+  - pyarrow
+  - matplotlib
+  - cartopy
+  - plotly
+  - pooch
+  - netcdf4
+  - dask
+  - jupyterlab
+  - jupytext
+  - nbstripout
+  - geocat-comp
+  - pytest
+  - pip
+  - pip:
+      - -e ./examples/_lib

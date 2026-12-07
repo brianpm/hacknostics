@@ -1,0 +1,36 @@
+"""Fetch NCL example data files into a local cache (default: OS cache dir / hacknostics).
+
+    from hackn.data import fetch, open_dataset
+    path = fetch("uv300.nc")
+    ds = open_dataset("b003_TS_200-299.nc")
+
+Sources, tried in order: the NCAR geocat-datafiles repo, then the NCL website.
+Add a file to FILES with its sha256 to pin it; unknown names are fetched unpinned.
+"""
+import pooch
+import xarray as xr
+
+CACHE = pooch.os_cache("hacknostics")
+SOURCES = [
+    "https://github.com/NCAR/geocat-datafiles/raw/main/netcdf_files/",
+    "https://www.ncl.ucar.edu/Applications/Data/cdf/",
+]
+FILES = {  # name -> sha256 (None = not pinned yet)
+    "b003_TS_200-299.nc": "26a3b2a6ff0518e4f31a87d92938d6c24715c0fb95e12c32cf2433f14defce2f",
+    "uv300.nc": "ce36d7b097d426ce7e0b1da32f1a58473c5185474a86cef591ab01152602d13d",
+}
+
+
+def fetch(name: str) -> str:
+    """Return the local path of `name`, downloading it on first use."""
+    errors = []
+    for base in SOURCES:
+        try:
+            return pooch.retrieve(base + name, known_hash=FILES.get(name), fname=name, path=CACHE)
+        except Exception as e:  # try the next source
+            errors.append(f"{base}: {e}")
+    raise FileNotFoundError(f"could not fetch {name}:\n" + "\n".join(errors))
+
+
+def open_dataset(name: str, **kw) -> xr.Dataset:
+    return xr.open_dataset(fetch(name), **kw)
