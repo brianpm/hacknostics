@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (205 done, 27 deferred, 955 to do, 118 skipped of 1305)
+## Progress  (213 done, 27 deferred, 947 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -34,6 +34,10 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [bar_7](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | tabular; numpy/pandas/polars; labels + legend |
 | ✅ [bar_8](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | hatch patterns (NCL pattern indices are an approximate mapping) |
 | ✅ [bar_horz_1](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | barh, soi |
+| ✅ [barb_1](https://www.ncl.ucar.edu/Applications/barb.shtml) | P | default wind barbs, thinned with regrid_shape |
+| ✅ [barb_2](https://www.ncl.ucar.edu/Applications/barb.shtml) | P | barbs coloured by T; better = shade T, halo barbs |
+| ✅ [barb_3](https://www.ncl.ucar.edu/Applications/barb.shtml) | P | regional SE Asia barbs; tick size mapping approximate |
+| ✅ [barb_4](https://www.ncl.ucar.edu/Applications/barb.shtml) | P | wind profile barbs on log-p axis; colour-table row offset unchecked |
 | ✅ [binning_2](https://www.ncl.ucar.edu/Applications/binning.shtml) | B | examples/ncl_examples/plot_types/binning_2 (numpy/pandas/polars binning; cmaps for NCL colour tables) |
 | ✅ [box_1](https://www.ncl.ucar.edu/Applications/box.shtml) | C | examples/ncl_examples/plot_types/box_1 |
 | ✅ [box_2](https://www.ncl.ucar.edu/Applications/box.shtml) | C | per-box colours/thickness |
@@ -207,6 +211,10 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [trimesh_1](https://www.ncl.ucar.edu/Applications/trimesh.shtml) | A | from_topology; node->face topological_mean; ele minus 1 |
 | ✅ [trimesh_3](https://www.ncl.ucar.edu/Applications/trimesh.shtml) | A | see notebook |
 | ✅ [trimesh_4](https://www.ncl.ucar.edu/Applications/trimesh.shtml) | A | see notebook |
+| ✅ [veceff_1](https://www.ncl.ucar.edu/Applications/veceff.shtml) | P | line arrows via hackn.vectors.line_arrows; no UXarray tier (index grid) |
+| ✅ [veceff_2](https://www.ncl.ucar.edu/Applications/veceff.shtml) | P | uniform arrow heads; no UXarray tier |
+| ✅ [veceff_3](https://www.ncl.ucar.edu/Applications/veceff.shtml) | P | filled arrows via hackn.vectors.fill_arrows; NCL default shape assumed; no UXarray tier |
+| ✅ [veceff_4](https://www.ncl.ucar.edu/Applications/veceff.shtml) | P | vcMinDistanceF via own thin(); counts differ from NCL |
 | ✅ [vector_3](https://www.ncl.ucar.edu/Applications/vector.shtml) | B | 3 tiers; NCL defaults approximated |
 | ✅ [vector_4](https://www.ncl.ucar.edu/Applications/vector.shtml) | B | 3 tiers; NCL defaults approximated |
 | ✅ [vector_6](https://www.ncl.ucar.edu/Applications/vector.shtml) | B | see notebook; synthetic data where NCL uses random numbers |

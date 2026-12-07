@@ -1,6 +1,6 @@
 # Working notes: NCL → Python examples
 
-Last updated 2026-12-07. 205 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
+Last updated 2026-12-07. 213 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4 and veceff_1..4); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
 
 ## Goal (the user's words, condensed)
 Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/) to Python, systematically.
@@ -70,6 +70,7 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 - `hackn.maps`: `ncl_contour_map`, `map_with_zonal`, `match_height`, `ux_cells`, `tri_contourf`, `cyclic`, `geo`, `to_ux`, `mpas_to_ux` (MPAS mesh file → UXarray grid).
 - `hackn.contour`: `nice_levels`, `nice_mnmxintvl` (written from NCL's docs, unverified), `lines`, `shade` (pattern fill), `pressure_axis`.
 - `hackn.regrid`: `gauss_lat`, `spectral` (g2gsh/g2fsh/f2fsh/f2gsh), `conservative`; self-check: `python -m hackn.regrid`.
+- `hackn.vectors`: `line_arrows` (NCL line arrows, head scales with length), `fill_arrows` (NCL filled-arrow shape fractions, approximate); both work in data units, so use `aspect="equal"` or the angles are wrong.
 - `hackn.ncl_funcs`: `lat_weights`, `wgt_areaave`, `yyyymm_to_yyyyfrac`, `runave`, `hist_counts_pd`, `hist_counts_pl`.
 
 ## Lessons learned
@@ -113,6 +114,11 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 - `seam.nc` has duplicated element-edge nodes (7352 distinct of 9600).
 - `b003_TS_200-299.nc` and friends have invalid time units: `decode_times=False`.
 - The SOI series has NaNs; `y >= 0` / `y < 0` do not cover them.
+
+- `ax.barbs(..., regrid_shape=)` works like quiver (wrap longitudes to -180..180 first); `sizes=dict(height=, spacing=)` maps NCL's barb tick resources (assumed); `pivot="middle"` centres barbs in a grid cell.
+- White arrows or barbs vanish on pale shading: use black with `patheffects.withStroke(foreground="white")`.
+- Vector examples on an index grid or a (time, level) section get no UXarray tier; say so in the notebook.
+- NCL's `vcMinDistanceF` is NDC-based and depends on the viewport: `veceff_4` has its own `thin()`; counts differ from NCL's.
 
 **Environment**
 - macOS `sed -i` needs `-i ''`. `cmaps` supplies NCL colour tables (`geocat.viz` does not).
