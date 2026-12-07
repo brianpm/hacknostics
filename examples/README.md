@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (27 done, 6 deferred, 1154 to do, 118 skipped of 1305)
+## Progress  (30 done, 6 deferred, 1151 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -27,6 +27,9 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [bar_8](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | hatch patterns (NCL pattern indices are an approximate mapping) |
 | ✅ [binning_2](https://www.ncl.ucar.edu/Applications/binning.shtml) | B | examples/ncl_examples/plot_types/binning_2 (numpy/pandas/polars binning; cmaps for NCL colour tables) |
 | ✅ [box_1](https://www.ncl.ucar.edu/Applications/box.shtml) | C | examples/ncl_examples/plot_types/box_1 |
+| ✅ [box_2](https://www.ncl.ucar.edu/Applications/box.shtml) | C | per-box colours/thickness |
+| ✅ [box_3](https://www.ncl.ucar.edu/Applications/box.shtml) | C | polymarkers on box plot |
+| ✅ [box_5](https://www.ncl.ucar.edu/Applications/box.shtml) | C | stats from data using NCL's percentile rule (differs from np.percentile) |
 | ⏸ [climo_1](https://www.ncl.ucar.edu/Applications/climo.shtml) | A | legacy: examples/ncl_to_python/climo_1.py; deferred: needs seasonal runave, decadal ttest, stipple overlay, NCL contour/labelbar helpers (do after a simpler map example); data slpNCEP.nc |
 | ✅ [climo_4](https://www.ncl.ucar.edu/Applications/climo.shtml) | A | examples/ncl_examples/plot_types/climo_4 (UXarray zonal_mean; ncl_palette/ncl_labelbar helpers) |
 | ✅ [histo_1](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
