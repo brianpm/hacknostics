@@ -24,6 +24,9 @@ FILES = {  # name -> sha256 (None = not pinned yet)
     "Jsst.nc": "bdb9b34bca8956b0beb24753e276b4594189ef746a1e7bc8c096932480fa83f7",
     "TestData.xy3.nc": "eac5f3b38c3db60a20ca79f0971d73d0a7abd4467d36a438184c31fb4b0eeaa7",
     "wind_hourly.txt": "e73a2f483714b1edcc3ed076f4f414775a92918fd4d2afb54278b23a9b8b35f0",
+    "MPAS.nc": "3bb8883954668ce83829b41e51647b2dd1eeb76b1ebb07d6513517647c5b346d",
+    "seam.nc": "3a0f6483da36e91eab870734ecd1fd214a1b7f170399d61a916371e4395f4869",
+    "ctcbay.nc": "20eb742b3b06003fa7b991234002d2518823900e98ae5e4e0ec256ebdc0778e8",
     "uv300.nc": "ce36d7b097d426ce7e0b1da32f1a58473c5185474a86cef591ab01152602d13d",
 }
 

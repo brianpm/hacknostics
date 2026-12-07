@@ -43,3 +43,14 @@ def ux_cells(ax, uda, cmap, vmin, vmax):
     ax.add_collection(pc)
     ax.set_global()
     return pc
+
+
+def tri_contourf(ax, lon, lat, triangles, values, levels, colors, extend="both", max_span=180.0):
+    """Filled contours of node data on a triangular mesh (NCL `trGridType = "TriangularMesh"`).
+    Triangles that straddle the date line (lon span > max_span) are dropped instead of being drawn across the map."""
+    import cartopy.crs as ccrs
+    import matplotlib.tri as mtri
+    lon, tri = np.asarray(lon), np.asarray(triangles)
+    span = np.ptp(lon[tri], axis=1)
+    t = mtri.Triangulation(lon, np.asarray(lat), tri, mask=span > max_span)
+    return ax.tricontourf(t, np.asarray(values), levels=levels, colors=colors, extend=extend, transform=ccrs.PlateCarree())
