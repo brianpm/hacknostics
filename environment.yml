@@ -20,6 +20,8 @@ dependencies:
   - jupytext
   - nbstripout
   - geocat-comp
+  - geocat-viz
+  - cmaps
   - pytest
   - pip
   - pip:
