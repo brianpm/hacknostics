@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (38 done, 8 deferred, 1141 to do, 118 skipped of 1305)
+## Progress  (42 done, 8 deferred, 1137 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -19,12 +19,16 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 |---|---|---|
 | ✅ [ave_1](https://www.ncl.ucar.edu/Applications/ave.shtml) | A | examples/ncl_examples/data_analysis/ave_1 (template: UXarray/xarray/numpy, NCL + better plot, plotly) |
 | ✅ [bar_1](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | examples/ncl_examples/plot_types/bar_1 |
+| ✅ [bar_10](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | overlaid horizontal bars; better = dumbbell |
+| ✅ [bar_16](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | stacked bars |
 | ✅ [bar_2](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | soi.nc bars; xarray/numpy/pandas/polars |
+| ✅ [bar_21](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | bar chart of binned counts |
 | ✅ [bar_3](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | bar width |
 | ✅ [bar_4](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | bar outline colour |
 | ✅ [bar_6](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | per-bar colour cycling |
 | ✅ [bar_7](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | tabular; numpy/pandas/polars; labels + legend |
 | ✅ [bar_8](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | hatch patterns (NCL pattern indices are an approximate mapping) |
+| ✅ [bar_horz_1](https://www.ncl.ucar.edu/Applications/bar.shtml) | C | barh, soi |
 | ✅ [binning_2](https://www.ncl.ucar.edu/Applications/binning.shtml) | B | examples/ncl_examples/plot_types/binning_2 (numpy/pandas/polars binning; cmaps for NCL colour tables) |
 | ✅ [box_1](https://www.ncl.ucar.edu/Applications/box.shtml) | C | examples/ncl_examples/plot_types/box_1 |
 | ✅ [box_2](https://www.ncl.ucar.edu/Applications/box.shtml) | C | per-box colours/thickness |
