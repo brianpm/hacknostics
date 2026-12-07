@@ -133,3 +133,15 @@ def to_ux(a):
     a = a.sortby(lat)
     grid = ux.Grid.from_structured(lon=a[lon].values, lat=a[lat].values)
     return ux.UxDataArray(a.values.reshape(a.shape[:-2] + (-1,)), dims=list(a.dims[:-2]) + ["n_face"], uxgrid=grid, name=a.name)
+
+
+def mpas_to_ux(ds):
+    """UXarray grid of an MPAS mesh file (cells as faces, vertices as nodes), from `verticesOnCell`.
+
+    Each row is cut at `nEdgesOnCell`: the unused columns are not zero in every file."""
+    import numpy as np
+    import uxarray as ux
+    voc = ds["verticesOnCell"].values.astype(int) - 1          # Fortran indices count from 1
+    voc[np.arange(voc.shape[1])[None, :] >= ds["nEdgesOnCell"].values[:, None]] = -1
+    return ux.Grid.from_topology(node_lon=np.rad2deg(ds["lonVertex"].values), node_lat=np.rad2deg(ds["latVertex"].values),
+                                 face_node_connectivity=voc, fill_value=-1)

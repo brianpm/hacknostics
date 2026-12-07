@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (200 done, 32 deferred, 955 to do, 118 skipped of 1305)
+## Progress  (202 done, 30 deferred, 955 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -147,9 +147,9 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [mpas_1](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | UXarray from_points voronoi/delaunay; ConvexHull check; added tri_contourf |
 | ⏸ [mpas_10](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [mpas_11](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
-| ⏸ [mpas_2](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ✅ [mpas_2](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | MPAS-O edges; data from Shea's MPASOcean60km.nc.gz; UXarray edges == verticesOnEdge |
 | ⏸ [mpas_3](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
-| ⏸ [mpas_4](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ✅ [mpas_4](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | MPAS-O ssh cells; same data; ssh is an anomaly (area-weighted mean 0) |
 | ⏸ [mpas_5](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [mpas_6](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [mpas_7](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
