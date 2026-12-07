@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (250 done, 27 deferred, 910 to do, 118 skipped of 1305)
+## Progress  (253 done, 27 deferred, 907 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -195,7 +195,10 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [panel_35](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic data; three attached plots with shared labelbar (no UXarray tier: index grids) |
 | ✅ [panel_36](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic; 2x2 with common labelbar for two plots (NCL's bar is right for plot 3 only) |
 | ✅ [panel_37](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic lat-year fields; 4x3 with row labelbars (no UXarray tier) |
+| ✅ [panel_38](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic; three 1x4 rows via subfigures, white-ocean mask, labelbars on rows 2-3 |
+| ✅ [panel_39](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic; 2x2 with four colour tables; second frame at printed viewport positions (_ncl_2) |
 | ✅ [panel_4](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [panel_40](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic; four attached maps over South America with one labelbar; title frame (_ncl_nt = no title) |
 | ✅ [panel_5](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_6](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 4 polar ocean maps; uneven-lat weights (uneven_lat) in tiers; better plot shares scale per row |
 | ✅ [panel_7](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 stacked maps, hatch via contourf(hatches); NCL patterns 3/17 approximated |

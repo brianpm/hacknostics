@@ -66,6 +66,7 @@ FILES = {  # name -> sha256 (None = not pinned yet)
     "HGT500_MON_1958-1997.nc": "95349a71a7f18f70d2ab3903849b137902ebf31caa9a676e669736cd706322c3",
     "contour.cdf": "93e1cd72dcd2cd9a1a182e433065f6cc541cca8fc81bc025566886e8f355225b",
     "uv300.nc": "ce36d7b097d426ce7e0b1da32f1a58473c5185474a86cef591ab01152602d13d",
+    "rectilinear_grid_2D.nc": "3a503a4e236664b4e26020ead06247a50cf3608550e4e5f63a7de652208797b5",
     "TS.cam3.toga_ENS.1950-2000.nc": "49c32c8efc0a364f9d5e26ecdba84e94a7e1cf0c5b013c5b8f17665984184ddc",  # from D. Shea's CAM/*.nc.gz (not on the NCL site)
     "nao.obs.nc": "7e66290775a2d99720027e22b19952ec199ff9c7c32ec07ed851e4c7a8dd5140",
     # Alaska climdex files (panel_29): not on the NCL site; copied from D. Shea's NCL_WKSHOP/ALASKA/Bennett (18 small files, 3 periods x 6 models)
