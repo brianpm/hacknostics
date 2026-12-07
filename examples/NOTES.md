@@ -1,6 +1,6 @@
 # Working notes: NCL → Python examples
 
-Last updated 2026-12-07. 237 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20, panel_17,21,22,23,24,26); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
+Last updated 2026-12-07. 243 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20, panel_17,21,22,23,24,26, panel_9,10,11,27,28,29); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
 
 ## Goal (the user's words, condensed)
 Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/) to Python, systematically.
@@ -125,6 +125,7 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 - Ocean-model grids (`h_avg_Y0191_D000.00.nc`, lat_t/lon_t) have **uneven latitude rows**: cos(lat) weights give a surface mean 2.5 C too low. Use `area_mean_tiers(a, lat=..., lon=..., uneven_lat=True)` (adds the row height dlat); then the three tiers agree within 0.1%.
 - `panel_two_sets` (NCL helper, panel_15/17/18/22/33) = `fig.subfigures(2, 1, height_ratios=[2, 1])` (or 1 x 2), one colorbar per subfigure. `gsnPanelLeft/Right/Top/Bottom` = subfigures or `gridspec_kw`. `gsnPanelXF/YF` = `ax.set_position`.
 - panel_12's NCL levels for S (+-0.001) do not fit the data (5 to 40 psu), so the right panel is one flat colour; reproduced and flagged. panel_18's "Jan. 1999" label is January 2000 in the data (index 600 of a series starting Jan 1950).
+- panel_29's 18 Alaska climdex files are small and live in Shea's `/project/cas/shea/NCL_WKSHOP/ALASKA/Bennett` (also AlaskaState_Mask shapefile there); all are pinned in `data.py`.
 - `TS.cam3.toga_ENS.1950-2000.nc` comes from Shea's `/project/cas/shea/CAM/*.nc.gz`; it is pinned in `data.py`.
 - NCL `{500}` coordinate subscripting takes the *nearest* level (80.nc has 501.28 hPa, not 500).
 - `contourf(levels=..., cmap=ListedColormap(pal[1:-1], over=, under=), extend="both")` reproduces NCL's palette-thinning with out-of-range colours; do not also pass a `BoundaryNorm`.

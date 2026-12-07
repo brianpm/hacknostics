@@ -67,6 +67,26 @@ FILES = {  # name -> sha256 (None = not pinned yet)
     "contour.cdf": "93e1cd72dcd2cd9a1a182e433065f6cc541cca8fc81bc025566886e8f355225b",
     "uv300.nc": "ce36d7b097d426ce7e0b1da32f1a58473c5185474a86cef591ab01152602d13d",
     "TS.cam3.toga_ENS.1950-2000.nc": "49c32c8efc0a364f9d5e26ecdba84e94a7e1cf0c5b013c5b8f17665984184ddc",  # from D. Shea's CAM/*.nc.gz (not on the NCL site)
+    "nao.obs.nc": "7e66290775a2d99720027e22b19952ec199ff9c7c32ec07ed851e4c7a8dd5140",
+    # Alaska climdex files (panel_29): not on the NCL site; copied from D. Shea's NCL_WKSHOP/ALASKA/Bennett (18 small files, 3 periods x 6 models)
+    "AK_climdex_JJA_2040_2070_txxETCCDI_mon_CanESM2_rcp85_ann.nc": "72455e9489b62e2e1629af496de03b9a0eb2aaa79d73908030fb37adadbea103",
+    "AK_climdex_JJA_2040_2070_txxETCCDI_mon_CCSM4_rcp85_ann.nc": "5fbab32fc3732eeded5ed80acac2110f05fb756d2619cb3031c4411d0829c745",
+    "AK_climdex_JJA_2040_2070_txxETCCDI_mon_CNRM-CM5_rcp85_ann.nc": "e936aa6709bd686b497b2170882e0cfb414c16ecd1cb75845be458d48bc3c294",
+    "AK_climdex_JJA_2040_2070_txxETCCDI_mon_IPSL-CM5A-LR_rcp85_ann.nc": "d130d5d8af6e4535c0ef4bdaea28f4b22f34af232372b867cba2af0ae32d5cce",
+    "AK_climdex_JJA_2040_2070_txxETCCDI_mon_MPI-ESM-LR_rcp85_ann.nc": "ad597bba29003c94b2bca4c67b1e897aeb81133c9816a46e5e12ab3d2e4e4432",
+    "AK_climdex_JJA_2040_2070_txxETCCDI_mon_MRI-CGCM3_rcp85_ann.nc": "a0f61284ef750d56700530fd9e4cd345d660537a3462d1193b9c5a312f148b0c",
+    "AK_climdex_JJA_2070_2100_txxETCCDI_mon_CanESM2_rcp85_ann.nc": "eb6820abf4e69b53d33ab005cb23a7dd86ee726c4f14fe4015ee96c9feb2cebc",
+    "AK_climdex_JJA_2070_2100_txxETCCDI_mon_CCSM4_rcp85_ann.nc": "c18764c0bdbd1a2629339b92132008619aaef343c8bcd7ebb0ea09e8b4fab698",
+    "AK_climdex_JJA_2070_2100_txxETCCDI_mon_CNRM-CM5_rcp85_ann.nc": "b4a7e63bc388e2c252cf5b575ee65eaebc0f3f6fb29a40b9d5a0bb85cbafe22a",
+    "AK_climdex_JJA_2070_2100_txxETCCDI_mon_IPSL-CM5A-LR_rcp85_ann.nc": "67f9a5127fa09ccae5986cd625d7a0e6bb6d3792ae564f28413eb23b0f126fbe",
+    "AK_climdex_JJA_2070_2100_txxETCCDI_mon_MPI-ESM-LR_rcp85_ann.nc": "e391329b3066c25802715b2f9ffadf49c11a23e19a69b6a6ddf1aa41ca55535a",
+    "AK_climdex_JJA_2070_2100_txxETCCDI_mon_MRI-CGCM3_rcp85_ann.nc": "659e802dda5c40f63b5192b523afb96b6498dbde0bce19477a3a0cd0fe0586aa",
+    "ymf_AK_JJA_climdex_1970_2000_txxETCCDI_mon_CanESM2_historical_r1i1p1_185001-200512.nc": "1d6e0650e050977218d05fa45b37f1155dc14f3dbad636029ef898cbee401898",
+    "ymf_AK_JJA_climdex_1970_2000_txxETCCDI_mon_CCSM4_historical_r1i1p1_185001-200512.nc": "efff8cc18371724255152e64f33e85d0d066c74e57153ed9c1f43ef961de1d40",
+    "ymf_AK_JJA_climdex_1970_2000_txxETCCDI_mon_CNRM-CM5_historical_r1i1p1_185001-200512.nc": "2d82601a7096582fac5715f905c5a54ce006435f1113c62a20257b36e0a9d733",
+    "ymf_AK_JJA_climdex_1970_2000_txxETCCDI_mon_IPSL-CM5A-LR_historical_r1i1p1_185001-200512.nc": "6ad6855711599b792359501b6be37334e3274b6546de1c22757e1c5d38ff8911",
+    "ymf_AK_JJA_climdex_1970_2000_txxETCCDI_mon_MPI-ESM-LR_historical_r1i1p1_185001-200512.nc": "60d2818067600164cd297977569a82f2d55067a9e5cbab78fc1270ccea98e1af",
+    "ymf_AK_JJA_climdex_1970_2000_txxETCCDI_mon_MRI-CGCM3_historical_r1i1p1_185001-200512.nc": "6283d99a786f3f360fa9a08a42869e87ed384bace93f8632bf70fd318f09e276",
 }
 
 

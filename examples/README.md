@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (238 done, 27 deferred, 922 to do, 118 skipped of 1305)
+## Progress  (244 done, 27 deferred, 916 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -168,6 +168,8 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [overlay_2](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | same picture as overlay_1 in one NCL call; better: U shaded diverging, T lines |
 | ✅ [overlay_3](https://www.ncl.ucar.edu/Applications/overlay.shtml) | P | second map drawn on first; better: side-by-side panels |
 | ✅ [panel_1](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [panel_10](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | Hovmoeller with attached zonal-average plot via sharey; time-lon section, no UXarray tier |
+| ✅ [panel_11](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | gsnPanelRowSpec (1,3,2,1) centred and left-justified via GridSpec; no UXarray tier |
 | ✅ [panel_12](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | two panels, two labelbars via subfigures; NCL S levels (+-0.001) don't fit data, reproduced and flagged |
 | ✅ [panel_13](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | contour+vector maps paneled; CurlyVector replaced by quiver; contours use full grid, vectors every 4th |
 | ✅ [panel_14](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | XY profiles + sections via add_axes; no UXarray tier (profiles/sections); lon 180/270 tie noted |
@@ -183,12 +185,16 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [panel_23](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 12 abutting plots with shared axes; synthetic data; uses nice_mnmxintvl |
 | ✅ [panel_24](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | XY panel; gsnPanelScalePlotIndex emulated by label margin; seeded random |
 | ✅ [panel_26](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 9 Aitoff maps, 3 colormaps, row labelbars; seeded random |
+| ✅ [panel_27](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 9 maps of overlaid psl fill + hatched pcp, two labelbars; synthetic data |
+| ✅ [panel_28](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 60 small maps 10x6, raster fill, outer-only ticks; seeded random |
+| ✅ [panel_29](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | Alaska 6 models x 3 periods, 2 colour tables/labelbars; data from Shea's NCL_WKSHOP/ALASKA/Bennett (18 pinned files) |
 | ✅ [panel_3](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_4](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_5](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_6](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 4 polar ocean maps; uneven-lat weights (uneven_lat) in tiers; better plot shares scale per row |
 | ✅ [panel_7](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 stacked maps, hatch via contourf(hatches); NCL patterns 3/17 approximated |
 | ✅ [panel_8](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 2x2 shaded-contour panel; tick trimming via tick_params; hatches approximate NCL patterns |
+| ✅ [panel_9](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | NH polar NAO map + XY with above/below fill and weighted running mean; BlWhRe index offset assumed; nao.obs.nc pinned |
 | ✅ [regress_1](https://www.ncl.ucar.edu/Applications/regress.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
 | ⏸ [regress_5](https://www.ncl.ucar.edu/Applications/regress.shtml) | C | KENTUCKY.TXT not available |
 | ✅ [regress_6](https://www.ncl.ucar.edu/Applications/regress.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
