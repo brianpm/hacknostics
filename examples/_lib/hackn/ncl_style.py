@@ -8,6 +8,7 @@
 Colour tables / labelbar helpers arrive with the first contour example.
 """
 import matplotlib as mpl
+import matplotlib.ticker  # noqa: F401  (mpl.ticker used below)
 
 NCL_RC = {
     "font.family": ["Helvetica", "Arial", "DejaVu Sans"],
@@ -34,6 +35,19 @@ NCL_RC = {
 def ncl_style():
     """Context manager: `with ncl_style(): ...`"""
     return mpl.rc_context(NCL_RC)
+
+
+def lat_formatter():
+    """Tick formatter giving NCL-style latitude labels: 90S 60S 0 30N ..."""
+    return mpl.ticker.FuncFormatter(lambda v, _: f"{abs(v):g}{'N' if v > 0 else 'S' if v < 0 else ''}")
+
+
+def lon_formatter():
+    """Tick formatter giving NCL-style longitude labels: 120W 0 60E 180 ..."""
+    def f(v, _):
+        v = (v + 180) % 360 - 180 if v != 180 else v
+        return f"{abs(v):g}{'E' if 0 < v < 180 else 'W' if v < 0 else ''}"
+    return mpl.ticker.FuncFormatter(f)
 
 
 def ncl_titles(ax, main=None, left=None, right=None, center=None):
