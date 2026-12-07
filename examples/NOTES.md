@@ -50,6 +50,12 @@ Per example:
 6. `python util/finish_example.py <name> done|deferred "note"` (from repo root), then `python util/make_examples_readme.py`.
 7. Commit.
 
+Website (GitHub Pages, https://brianpm.github.io/hacknostics/): `util/build_site.py` turns every `done` example's `.py` + `figures/`
+into static pages (nothing is executed; each figure is placed after the code cell whose `savefig` names it). Styles and JS are in
+`site/assets/`. `.github/workflows/pages.yml` rebuilds and deploys on pushes to `main`. Preview locally:
+`python util/build_site.py && python -m http.server -d _site`. Library chips come from imports (plus the UXarray-based `hackn`
+helpers); the category is the folder name. Keep figure names as string literals in `savefig(FIG / "...")` so they get placed.
+
 Re-run everything (not yet done from a clean cache; it rewrites the PNGs, so `git checkout` unchanged figures afterwards):
 ```sh
 for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg python $(basename $f) >/dev/null 2>&1 || echo FAIL $f); done
