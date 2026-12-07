@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (78 done, 31 deferred, 1078 to do, 118 skipped of 1305)
+## Progress  (102 done, 31 deferred, 1054 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -40,11 +40,35 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ⏸ [climo_1](https://www.ncl.ucar.edu/Applications/climo.shtml) | A | legacy: examples/ncl_to_python/climo_1.py; deferred: needs seasonal runave, decadal ttest, stipple overlay, NCL contour/labelbar helpers (do after a simpler map example); data slpNCEP.nc |
 | ✅ [climo_4](https://www.ncl.ucar.edu/Applications/climo.shtml) | A | examples/ncl_examples/plot_types/climo_4 (UXarray zonal_mean; ncl_palette/ncl_labelbar helpers) |
 | ✅ [dev_1](https://www.ncl.ucar.edu/Applications/dev.shtml) | A | 3 tiers; NCL defaults approximated |
+| ✅ [h_lat_2](https://www.ncl.ucar.edu/Applications/height_lat.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_lat_3](https://www.ncl.ucar.edu/Applications/height_lat.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_lat_4](https://www.ncl.ucar.edu/Applications/height_lat.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_lat_5](https://www.ncl.ucar.edu/Applications/height_lat.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_lat_6](https://www.ncl.ucar.edu/Applications/height_lat.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_lat_8](https://www.ncl.ucar.edu/Applications/height_lat.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_lat_9](https://www.ncl.ucar.edu/Applications/height_lat.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_long_1](https://www.ncl.ucar.edu/Applications/height_long.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_long_2](https://www.ncl.ucar.edu/Applications/height_long.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_long_3](https://www.ncl.ucar.edu/Applications/height_long.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_long_4](https://www.ncl.ucar.edu/Applications/height_long.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_long_5](https://www.ncl.ucar.edu/Applications/height_long.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_time_1](https://www.ncl.ucar.edu/Applications/height_time.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_time_2](https://www.ncl.ucar.edu/Applications/height_time.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_time_3](https://www.ncl.ucar.edu/Applications/height_time.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_time_4](https://www.ncl.ucar.edu/Applications/height_time.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [h_time_5](https://www.ncl.ucar.edu/Applications/height_time.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
 | ✅ [histo_1](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
 | ✅ [histo_3](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
 | ✅ [histo_4](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
 | ✅ [histo_5](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
 | ✅ [homme_1](https://www.ncl.ucar.edu/Applications/homme.shtml) | A | from_points delaunay; seam.nc has duplicate nodes (7352 distinct of 9600) |
+| ✅ [hov_1](https://www.ncl.ucar.edu/Applications/time_lon.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [hov_2](https://www.ncl.ucar.edu/Applications/time_lon.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [hov_3](https://www.ncl.ucar.edu/Applications/time_lon.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [hov_4](https://www.ncl.ucar.edu/Applications/time_lon.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [hov_5](https://www.ncl.ucar.edu/Applications/time_lon.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [hov_6](https://www.ncl.ucar.edu/Applications/time_lon.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
+| ✅ [hov_7](https://www.ncl.ucar.edu/Applications/time_lon.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
 | ⏸ [icon_2](https://www.ncl.ucar.edu/Applications/icon.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [icon_3](https://www.ncl.ucar.edu/Applications/icon.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [icon_5](https://www.ncl.ucar.edu/Applications/icon.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
