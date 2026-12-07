@@ -4,9 +4,15 @@
     path = fetch("uv300.nc")
     ds = open_dataset("b003_TS_200-299.nc")
 
-Sources, tried in order: the NCAR geocat-datafiles repo, then the NCL website.
+Local files win: set HACKN_DATA to one or more directories (os.pathsep separated, searched recursively).
+Otherwise sources are tried in order: the NCAR geocat-datafiles repo, then the NCL website.
 Add a file to FILES with its sha256 to pin it; unknown names are fetched unpinned.
 """
+import hashlib
+import os
+import warnings
+from pathlib import Path
+
 import pooch
 import xarray as xr
 
@@ -34,8 +40,24 @@ FILES = {  # name -> sha256 (None = not pinned yet)
 }
 
 
+def find_local(name: str):
+    """First file called `name` under the HACKN_DATA directories, or None."""
+    for d in filter(None, os.environ.get("HACKN_DATA", "").split(os.pathsep)):
+        for root, _, files in os.walk(Path(d).expanduser()):
+            if name in files:
+                return os.path.join(root, name)
+    return None
+
+
 def fetch(name: str) -> str:
-    """Return the local path of `name`, downloading it on first use."""
+    """Return the local path of `name`: from HACKN_DATA if it is there, else downloaded on first use."""
+    local = find_local(name)
+    if local:
+        if FILES.get(name):
+            with open(local, "rb") as f:
+                if hashlib.file_digest(f, "sha256").hexdigest() != FILES[name]:
+                    warnings.warn(f"{local} differs from the pinned copy of {name}")
+        return local
     errors = []
     for base in SOURCES:
         try:

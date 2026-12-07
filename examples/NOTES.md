@@ -1,0 +1,104 @@
+# Working notes: NCL → Python examples
+
+Last updated 2026-12-07. Everything needed to continue on any machine is in this repo.
+
+## Goal (the user's words, condensed)
+Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/) to Python, systematically.
+- Library priority **UXarray → xarray → numpy**; show *all* of them for spatial data that could live on a spherical unstructured grid.
+- Tabular examples: **pandas and polars** as well as numpy/xarray.
+- Plot with **matplotlib** (primary); **plotly** only for simple plots, for exposure.
+- Each figure twice: one that looks *very* like NCL, one that is **better** (colour, labels, data-ink), with the reasons written down.
+- Standing permission: keep doing examples and commit each (or each small family) on `main`. If one takes more effort than expected, note it, set it aside, move on. Pushing was not part of that permission.
+
+## Set up on a new machine
+```sh
+mamba env create -f environment.yml   # env "hacknostics"; installs examples/_lib as the editable `hackn` package
+mamba activate hacknostics
+```
+Run from the repo root (the `pip: -e ./examples/_lib` path is relative).
+
+### Data
+`hackn.data.fetch(name)` looks in `$HACKN_DATA` first, then downloads (geocat-datafiles, then the NCL site) into pooch's cache.
+```sh
+export HACKN_DATA=/path/one:/path/two          # searched recursively; fish: set -x HACKN_DATA /path/one:/path/two
+python util/find_missing_data.py /path/one     # which blocked examples this machine can now do
+```
+Pin the sha256 of any new file in `FILES` (`examples/_lib/hackn/data.py`). A local file that differs from its pin only warns.
+Avoid pointing HACKN_DATA at a huge tree: it is walked on every fetch. Generic names (`init.nc`, `gw.nc`) can match the wrong file, so check contents.
+
+## Layout and workflow
+```
+examples/catalog.csv          source of truth for status: todo | done | deferred | skipped, with notes
+examples/README.md            GENERATED: python util/make_examples_readme.py (don't edit)
+examples/ncl_examples/<category>/<name>/{name.py, name.ipynb, figures/}
+examples/_lib/hackn/          shared helpers
+examples/ncl_to_python/, notebooks/, README_legacy.md   older work, not migrated or deleted
+```
+Per example:
+1. Read the real script: `https://www.ncl.ucar.edu/Applications/Scripts/<name>.ncl`. Don't translate from the description.
+2. Write `<name>.py` (jupytext percent; the source of truth). Sections: NCL link + concepts → data → tiers → agreement assertions → NCL-look plot → better plot (bulleted reasons) → plotly (simple plots only) → translation notes.
+3. Run it from its own folder: `MPLBACKEND=Agg python <name>.py`.
+4. **Open the PNGs and look.** Most bugs found so far were visible only in the figure.
+5. `jupytext --set-formats ipynb,py:percent <name>.py`
+6. `python util/finish_example.py <name> done|deferred "note"` (from repo root), then `python util/make_examples_readme.py`.
+7. Commit.
+
+Re-run everything (not yet done from a clean cache):
+```sh
+for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg python $(basename $f) >/dev/null 2>&1 || echo FAIL $f); done
+```
+
+## Design principles and decisions
+- Tiers in the catalog: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique, skip NCL-specific. Priority 1 = legacy scripts, 2 = core, 3 = long tail. Triage was rule-based and is rough ("Paleo-Climatology" landed in A; some B rows could use UXarray).
+- Tiers must be *checked against each other* with assertions. Where they legitimately differ (area vs Gaussian weights, coarsened grid), say why and use an honest tolerance.
+- A single column or profile gets no UXarray tier. Say why in the notebook.
+- Never claim in a notebook what the code does not show. State assumptions (missing units, unverified NCL defaults, approximated colour tables or dash patterns).
+- NCL `rand`/`random_*` cannot be reproduced: use a seeded numpy generator and say so.
+- Add to `hackn` only when a second example needs it.
+- Notebooks are committed without outputs. `nbstripout` is in the env but not installed as a git filter.
+
+## Helpers
+- `hackn.data`: `fetch`, `open_dataset`, `open_etopo5`.
+- `hackn.ncl_style`: `ncl_style()`, `ncl_titles`, `lat_formatter`, `lon_formatter`, `ncl_palette`, `ncl_labelbar`, `ncl_map_ticks`.
+- `hackn.maps`: `ncl_contour_map`, `map_with_zonal`, `match_height`, `ux_cells`, `tri_contourf`.
+- `hackn.ncl_funcs`: `lat_weights`, `wgt_areaave`, `yyyymm_to_yyyyfrac`, `runave`, `hist_counts_pd`, `hist_counts_pl`.
+
+## Lessons learned
+**UXarray**
+- `UxDataset.from_structured` rejects Gaussian grids. Use `ux.Grid.from_structured(lon=, lat=)` and stack data as `stack(n_face=("lat","lon"))` (lon fastest; ascending latitude).
+- `Grid.from_points((lon, lat), method="spherical_delaunay"|"spherical_voronoi")` turns point clouds into meshes (Delaunay: data on nodes; Voronoi: on faces, input order).
+- `Grid.from_topology(node_lon=, node_lat=, face_node_connectivity=, fill_value=-1)`; NCL/Fortran connectivity counts from 1, so subtract 1.
+- Node → face: `topological_mean(destination="face")`. Draw cells with `to_polycollection()` (see `ux_cells`).
+- `zonal_mean(lat=...)` returns a plain DataArray with dim `latitudes`. `weighted_mean()` uses face areas.
+
+**NCL vs Python**
+- `runave` with even n is centred half a step right of pandas `rolling(center=True)`.
+- Histogram edges: numpy is `[lo, hi)` (last closed); pandas `cut` and polars `hist` default to `(lo, hi]`.
+- NCL percentile indexing in `box_5` differs from `np.percentile` by one rank.
+- A palette longer than needed is thinned evenly (`ncl_palette`).
+- Matplotlib gives all titles on an axes one pad, so the NCL main title is an annotation.
+- Side panels next to cartopy maps need `match_height` or latitudes do not line up.
+- Triangles crossing the date line must be masked.
+- `seam.nc` has duplicated element-edge nodes (7352 distinct of 9600).
+- `b003_TS_200-299.nc` and friends have invalid time units: `decode_times=False`.
+- The SOI series has NaNs; `y >= 0` / `y < 0` do not cover them.
+
+**Environment**
+- macOS `sed -i` needs `-i ''`. `cmaps` supplies NCL colour tables (`geocat.viz` does not).
+
+## Deferred work
+Per-row reasons are in `catalog.csv`. Summary:
+- **Data missing** (404 on NCL site and geocat-datafiles): `xy_4`, `xy_33`, `mpas_2`..`mpas_11`, `icon_2/3/5/6`, `topo_3`..`topo_9`, `topo_raster_7`. Filenames: `util/find_missing_data.py`.
+- **Needs large/many files**: `xy_18`.
+- **Needs a method decision**: `wind_1`, `wind_3` (spectral divergence: windspharm or geocat), `xy_8`, `xy_9` (NCL `specx_anal`; `scipy.signal.welch` is not identical).
+- **Effort**: `climo_1` (seasonal runave, t-test, stippling), `zonal_8` (low value).
+- Also skipped without a catalog entry: `bar_5`, `bar_11/12/13/15/17/18/22` (extra data or custom labelbar/polygon code), most `bar_horz_*`, `mask_7`.
+
+## Possible next work
+1. Re-run all examples from a clean cache (suggested, not yet approved or done).
+2. Fill the data gaps: use `$HACKN_DATA`; or NOAA ETOPO files; or new UXarray examples around geocat's 30 km MPAS subset (`netcdf_files/MPAS/FalkoJudt/...`) and `triangular_grid_ICON.nc` (these would not be translations of NCL's plots).
+3. Regridding family (`ESMF_regrid_*`, `regrid_*`): UXarray remapping.
+4. Remaining zonal-adjacent and map families: `vert_*`, `dev_*`, `mask_4+`, `minmax_*`, `trimesh_2/5` (need `ctnccl.nc`).
+5. Housekeeping: nbstripout git filter, re-triage tiers, pytest runner.
+
+Open question to the user: which of 1-3 first.
