@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (176 done, 31 deferred, 980 to do, 118 skipped of 1305)
+## Progress  (200 done, 31 deferred, 956 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -158,6 +158,9 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [panel_3](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_4](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_5](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [regress_1](https://www.ncl.ucar.edu/Applications/regress.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
+| ✅ [regress_6](https://www.ncl.ucar.edu/Applications/regress.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
+| ✅ [regress_7](https://www.ncl.ucar.edu/Applications/regress.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
 | ✅ [regrid_1](https://www.ncl.ucar.edu/Applications/regrid.shtml) | A | UXarray remap + xarray/numpy or hackn.regrid; not compared with NCL output numerically |
 | ✅ [regrid_11](https://www.ncl.ucar.edu/Applications/regrid.shtml) | A | UXarray remap + xarray/numpy or hackn.regrid; not compared with NCL output numerically |
 | ✅ [regrid_2](https://www.ncl.ucar.edu/Applications/regrid.shtml) | A | UXarray remap + xarray/numpy or hackn.regrid; not compared with NCL output numerically |
@@ -165,10 +168,21 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [regrid_4](https://www.ncl.ucar.edu/Applications/regrid.shtml) | A | UXarray remap + xarray/numpy or hackn.regrid; not compared with NCL output numerically |
 | ✅ [regrid_5](https://www.ncl.ucar.edu/Applications/regrid.shtml) | A | UXarray remap + xarray/numpy or hackn.regrid; not compared with NCL output numerically |
 | ✅ [scatter_1](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | random_chi scatter; numpy/pandas/polars |
+| ✅ [scatter_10](https://www.ncl.ucar.edu/Applications/polyg.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
+| ✅ [scatter_11](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
+| ✅ [scatter_12](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
+| ✅ [scatter_13](https://www.ncl.ucar.edu/Applications/panel.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
 | ✅ [scatter_4](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | runave + regline; added hackn.ncl_funcs.runave |
+| ✅ [scatter_5](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
+| ✅ [scatter_6](https://www.ncl.ucar.edu/Applications/polar.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
+| ✅ [scatter_7](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
+| ✅ [scatter_8](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
 | ✅ [scatter_9](https://www.ncl.ucar.edu/Applications/interp1d.shtml) | C | lspoly cubic; NCL evaluates the fit at y, we use x |
 | ✅ [stream_1](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | 3 tiers; NCL defaults approximated |
+| ✅ [stream_2](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | see notebook; synthetic data where NCL uses random numbers |
+| ✅ [stream_3](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | see notebook; synthetic data where NCL uses random numbers |
 | ✅ [stream_4](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | 3 tiers; NCL defaults approximated |
+| ✅ [stream_5](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | see notebook; synthetic data where NCL uses random numbers |
 | ✅ [title_1](https://www.ncl.ucar.edu/Applications/title.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
 | ✅ [title_2](https://www.ncl.ucar.edu/Applications/title.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
 | ✅ [title_3](https://www.ncl.ucar.edu/Applications/title.shtml) | P | plotting technique; 3-tier or 2-tier check; NCL defaults approximated |
@@ -192,6 +206,8 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [trimesh_4](https://www.ncl.ucar.edu/Applications/trimesh.shtml) | A | see notebook |
 | ✅ [vector_3](https://www.ncl.ucar.edu/Applications/vector.shtml) | B | 3 tiers; NCL defaults approximated |
 | ✅ [vector_4](https://www.ncl.ucar.edu/Applications/vector.shtml) | B | 3 tiers; NCL defaults approximated |
+| ✅ [vector_6](https://www.ncl.ucar.edu/Applications/vector.shtml) | B | see notebook; synthetic data where NCL uses random numbers |
+| ✅ [vector_7](https://www.ncl.ucar.edu/Applications/vector.shtml) | B | see notebook; synthetic data where NCL uses random numbers |
 | ⏸ [wind_1](https://www.ncl.ucar.edu/Applications/wind.shtml) | B | legacy: examples/ncl_to_python/wind_1.py; deferred: spectral divergence (uv2dvG/dv2uvg) needs windspharm or geocat; decide on spectral dependency first |
 | ⏸ [wind_3](https://www.ncl.ucar.edu/Applications/wind.shtml) | B | legacy: examples/ncl_to_python/wind_3.py; deferred: same spectral-wind dependency as wind_1 |
 | ✅ [xy_1](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | examples/ncl_examples/plot_types/xy_1 |
@@ -202,14 +218,22 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [xy_16](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | multi-profile, log axis; labels are nearest lat |
 | ✅ [xy_17](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | fill between two curves |
 | ⏸ [xy_18](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs 8 TREFHT ensemble files + jones_glob_ann_2002.asc; large data |
+| ✅ [xy_19](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
 | ✅ [xy_2](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | examples/ncl_examples/plot_types/xy_2 |
+| ✅ [xy_22](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
+| ✅ [xy_23](https://www.ncl.ucar.edu/Applications/panel.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
 | ✅ [xy_24](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | fill between curves; above/below pairing assumed |
 | ✅ [xy_25](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | twin axes + extra curve |
+| ✅ [xy_26](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
 | ✅ [xy_28](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | hodograph; ascii free-format read; wind_hourly.txt from geocat-datafiles ascii_files |
 | ✅ [xy_3](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | profile, reversed axis, dashes; atmos.nc |
+| ✅ [xy_30](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
+| ✅ [xy_31](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
+| ✅ [xy_32](https://www.ncl.ucar.edu/Applications/overlay.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
 | ⏸ [xy_33](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | expl_33.txt is 404 on the NCL site and in geocat-datafiles |
 | ✅ [xy_35](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | opacity panel |
 | ✅ [xy_36](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | multiple x ref lines |
+| ✅ [xy_37](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
 | ⏸ [xy_4](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs AtmJan360.nc, which is 404 on both the NCL site and geocat-datafiles |
 | ✅ [xy_5](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | filled XY + polyline; soi.nc |
 | ✅ [xy_6](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | explicit x labels; Jsst.nc |

@@ -22,6 +22,7 @@ SOURCES = [
     "https://github.com/NCAR/geocat-datafiles/raw/main/ascii_files/",
     "https://github.com/NCAR/geocat-datafiles/raw/main/binary_files/",
     "https://www.ncl.ucar.edu/Applications/Data/cdf/",
+    "https://www.ncl.ucar.edu/Applications/Data/asc/",
 ]
 FILES = {  # name -> sha256 (None = not pinned yet)
     "b003_TS_200-299.nc": "26a3b2a6ff0518e4f31a87d92938d6c24715c0fb95e12c32cf2433f14defce2f",
