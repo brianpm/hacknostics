@@ -84,3 +84,19 @@ def ncl_labelbar(fig, ax, cf, levels, label=None, **kw):
     if label:
         cb.set_label(label)
     return cb
+
+
+def ncl_map_ticks(ax, lon_step=60, lat_step=30, extent=None):
+    """NCL-style tick labels (120W, 30N, ...) on a cartopy PlateCarree-type GeoAxes, ticks on all four sides."""
+    import cartopy.crs as ccrs
+    pc = ccrs.PlateCarree()
+    if extent is not None:
+        ax.set_extent(extent, crs=pc)
+    x0, x1, y0, y1 = ax.get_extent(crs=pc)
+    xt = [v for v in range(-360, 361, lon_step) if x0 <= v <= x1]
+    yt = [v for v in range(-90, 91, lat_step) if y0 <= v <= y1]
+    ax.set_xticks(xt, crs=pc)
+    ax.set_yticks(yt, crs=pc)
+    ax.xaxis.set_major_formatter(lon_formatter())
+    ax.yaxis.set_major_formatter(lat_formatter())
+    ax.tick_params(top=True, right=True, direction="out", length=5)
