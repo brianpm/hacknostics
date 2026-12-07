@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (102 done, 31 deferred, 1054 to do, 118 skipped of 1305)
+## Progress  (114 done, 31 deferred, 1042 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -58,9 +58,21 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [h_time_4](https://www.ncl.ucar.edu/Applications/height_time.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
 | ✅ [h_time_5](https://www.ncl.ucar.edu/Applications/height_time.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
 | ✅ [histo_1](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
+| ✅ [histo_10](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | histogram; synthetic data (NCL random) |
+| ✅ [histo_11](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | histogram; synthetic data (NCL random) |
+| ✅ [histo_13](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | histogram; synthetic data (NCL random) |
+| ✅ [histo_14](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | histogram; synthetic data (NCL random) |
+| ✅ [histo_15](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | histogram; synthetic data (NCL random) |
+| ✅ [histo_16](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | histogram; synthetic data (NCL random) |
+| ✅ [histo_17](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | histogram; synthetic data (NCL random) |
+| ✅ [histo_2](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | histogram; synthetic data (NCL random) |
 | ✅ [histo_3](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
 | ✅ [histo_4](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
 | ✅ [histo_5](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
+| ✅ [histo_6](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | histogram; synthetic data (NCL random) |
+| ✅ [histo_7](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | histogram; synthetic data (NCL random) |
+| ✅ [histo_8](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | histogram; synthetic data (NCL random) |
+| ✅ [histo_9](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | histogram; synthetic data (NCL random) |
 | ✅ [homme_1](https://www.ncl.ucar.edu/Applications/homme.shtml) | A | from_points delaunay; seam.nc has duplicate nodes (7352 distinct of 9600) |
 | ✅ [hov_1](https://www.ncl.ucar.edu/Applications/time_lon.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
 | ✅ [hov_2](https://www.ncl.ucar.edu/Applications/time_lon.shtml) | B | section/Hovmoller; 7 km scale height; NCL default levels approximated |
