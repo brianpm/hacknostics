@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (62 done, 23 deferred, 1102 to do, 118 skipped of 1305)
+## Progress  (62 done, 31 deferred, 1094 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -67,6 +67,14 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [scatter_9](https://www.ncl.ucar.edu/Applications/interp1d.shtml) | C | lspoly cubic; NCL evaluates the fit at y, we use x |
 | ✅ [topo_1](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | see notebook |
 | ✅ [topo_2](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | see notebook |
+| ⏸ [topo_3](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
+| ⏸ [topo_4](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
+| ⏸ [topo_5](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
+| ⏸ [topo_6](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
+| ⏸ [topo_7](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
+| ⏸ [topo_8](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
+| ⏸ [topo_9](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
+| ⏸ [topo_raster_7](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
 | ✅ [trimesh_1](https://www.ncl.ucar.edu/Applications/trimesh.shtml) | A | from_topology; node->face topological_mean; ele minus 1 |
 | ✅ [trimesh_3](https://www.ncl.ucar.edu/Applications/trimesh.shtml) | A | see notebook |
 | ✅ [trimesh_4](https://www.ncl.ucar.edu/Applications/trimesh.shtml) | A | see notebook |
