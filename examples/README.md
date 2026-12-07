@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (54 done, 22 deferred, 1111 to do, 118 skipped of 1305)
+## Progress  (58 done, 23 deferred, 1106 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -91,7 +91,12 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ⏸ [xy_8](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs NCL specx_anal (tapered/smoothed spectrum); scipy.signal.welch is similar but not identical. Do with xy_9 and other spectra |
 | ⏸ [xy_9](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | same specx_anal spectrum as xy_8; only the grid differs |
 | ✅ [zonal_1](https://www.ncl.ucar.edu/Applications/zonal.shtml) | A | UXarray zonal_mean / xarray / numpy |
+| ✅ [zonal_2](https://www.ncl.ucar.edu/Applications/zonal.shtml) | A | zonal-mean section, 3 tiers; axis styling vs gallery not checked |
 | ✅ [zonal_3](https://www.ncl.ucar.edu/Applications/zonal.shtml) | A | UXarray zonal_mean / xarray / numpy |
+| ✅ [zonal_4](https://www.ncl.ucar.edu/Applications/zonal.shtml) | A | zonal-mean section, 3 tiers; axis styling vs gallery not checked |
+| ✅ [zonal_5](https://www.ncl.ucar.edu/Applications/zonal.shtml) | A | zonal-mean section, 3 tiers; axis styling vs gallery not checked |
+| ✅ [zonal_6](https://www.ncl.ucar.edu/Applications/zonal.shtml) | A | zonal-mean section, 3 tiers; axis styling vs gallery not checked |
 | ✅ [zonal_7](https://www.ncl.ucar.edu/Applications/zonal.shtml) | A | UXarray zonal_mean / xarray / numpy |
+| ⏸ [zonal_8](https://www.ncl.ucar.edu/Applications/zonal.shtml) | A | map with zonal panel plus an arbitrary overlaid XY curve; low value, use map_with_zonal |
 
 Older, unorganized examples are described in [README_legacy.md](README_legacy.md).
