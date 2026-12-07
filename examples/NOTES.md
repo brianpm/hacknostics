@@ -1,6 +1,6 @@
 # Working notes: NCL → Python examples
 
-Last updated 2026-12-07. 252 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20, panel_17,21,22,23,24,26, panel_9,10,11,27,28,29, panel_33,34,35, panel_30,36,37, panel_38,39,40); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
+Last updated 2026-12-07. 255 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20, panel_17,21,22,23,24,26, panel_9,10,11,27,28,29, panel_33,34,35, panel_30,36,37, panel_38,39,40, panel_41,42,43); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
 
 ## Goal (the user's words, condensed)
 Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/) to Python, systematically.
@@ -125,6 +125,8 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 - Ocean-model grids (`h_avg_Y0191_D000.00.nc`, lat_t/lon_t) have **uneven latitude rows**: cos(lat) weights give a surface mean 2.5 C too low. Use `area_mean_tiers(a, lat=..., lon=..., uneven_lat=True)` (adds the row height dlat); then the three tiers agree within 0.1%.
 - `panel_two_sets` (NCL helper, panel_15/17/18/22/33) = `fig.subfigures(2, 1, height_ratios=[2, 1])` (or 1 x 2), one colorbar per subfigure. `gsnPanelLeft/Right/Top/Bottom` = subfigures or `gridspec_kw`. `gsnPanelXF/YF` = `ax.set_position`.
 - panel_12's NCL levels for S (+-0.001) do not fit the data (5 to 40 psu), so the right panel is one flat colour; reproduced and flagged. panel_18's "Jan. 1999" label is January 2000 in the data (index 600 of a series starting Jan 1950).
+- Hand-placed NCL viewports (`vpXF/vpYF`, `gsn_attach_plots`, bounding-box titles/labelbars) all become `GridSpec(wspace=0)`, `fig.add_axes` (NCL's `vpYF` is the *top* edge), or `ax.get_position()` after `fig.canvas.draw()`; panel_39-43 show each. A 'PostDraw white ocean' (panel_38, 40) is `NaturalEarthFeature('physical','ocean','50m', facecolor='white')` above the contours.
+- panel_43/42: float32 data, so a linearity check on `scale_values` needs rtol ~1e-6, not 1e-9. `rectilinear_grid_2D.nc` (Gaussian 96 x 192 grid) is pinned in `data.py`.
 - panel_29's 18 Alaska climdex files are small and live in Shea's `/project/cas/shea/NCL_WKSHOP/ALASKA/Bennett` (also AlaskaState_Mask shapefile there); all are pinned in `data.py`.
 - `TS.cam3.toga_ENS.1950-2000.nc` comes from Shea's `/project/cas/shea/CAM/*.nc.gz`; it is pinned in `data.py`.
 - NCL `{500}` coordinate subscripting takes the *nearest* level (80.nc has 501.28 hPa, not 500).
@@ -145,6 +147,6 @@ Per-row reasons are in `catalog.csv`. Summary:
 1. Re-run everything from an empty data cache and a fresh clone (not done).
 2. Compare figures with the NCL gallery images (not done systematically).
 3. Fill the data gaps with `$HACKN_DATA` (`util/find_missing_data.py`), NOAA ETOPO files, or geocat's MPAS/ICON files.
-4. Families not started, with data available: color, colormap, panel_6+, overlay, polyg, leg, annotate, mapgrid, mptick, tm, taylor, rose, pdf, table, spec, skewt, barb, veceff, conOncon, conwomap, filters, interp1d.
+4. Families not started, with data available: color, colormap, remaining panel_* (15_old, 25, 31, 32, 5x2_33, GWLs_Rain, old_34, trilbar_17/18), remaining overlay and conOncon, polyg, leg, annotate, mapgrid, mptick, tm, taylor, rose, pdf, table, spec, skewt, conwomap, filters, interp1d.
 5. Skipped within started families: `maponly_10/15/20/25/28/30` (counties, climate divisions, shapefile), `ESMF_regrid_*` and `regrid_6-9, 12-17` (missing files; `regrid_10` has its data and is still to do), `regress_5` (missing data), `conLev_3`, `conLab_6`.
 6. Housekeeping: nbstripout git filter, re-triage tiers, pytest runner.

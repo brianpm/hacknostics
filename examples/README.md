@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (253 done, 27 deferred, 907 to do, 118 skipped of 1305)
+## Progress  (256 done, 27 deferred, 904 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -199,6 +199,9 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [panel_39](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic; 2x2 with four colour tables; second frame at printed viewport positions (_ncl_2) |
 | ✅ [panel_4](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_40](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | synthetic; four attached maps over South America with one labelbar; title frame (_ncl_nt = no title) |
+| ✅ [panel_41](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | rectilinear_grid_2D tsurf, 3x2 with date strings and added panel titles |
+| ✅ [panel_42](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | uv300 maps, 25% column gap, synthetic z-score inset with angled text |
+| ✅ [panel_43](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | like panel_42 with scale_values to [-2,2] (three-tier linearity check), NCV_jaisnd |
 | ✅ [panel_5](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [panel_6](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 4 polar ocean maps; uneven-lat weights (uneven_lat) in tiers; better plot shares scale per row |
 | ✅ [panel_7](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 stacked maps, hatch via contourf(hatches); NCL patterns 3/17 approximated |
