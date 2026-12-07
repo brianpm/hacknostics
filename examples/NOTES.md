@@ -9,7 +9,7 @@ Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/)
 - Plot with **matplotlib** (primary); **plotly** only for simple plots, for exposure.
 - Each figure twice: one that looks *very* like NCL, one that is **better** (colour, labels, data-ink), with the reasons written down.
 - 2026-12-07: asked to do the regridding examples and continue to at least 200 (reached).
-- Standing permission: keep doing examples and commit each (or each small family) on `main`. If one takes more effort than expected, note it, set it aside, move on. Pushing was not part of that permission.
+- Standing permission: keep doing examples and commit each (or each small family) on `main`. If one takes more effort than expected, note it, set it aside, move on. Pushing was not part of that permission: push only when asked (done on request 2026-12-07).
 
 ## Set up on a new machine
 ```sh
@@ -44,7 +44,7 @@ Per example:
 6. `python util/finish_example.py <name> done|deferred "note"` (from repo root), then `python util/make_examples_readme.py`.
 7. Commit.
 
-Re-run everything (not yet done from a clean cache):
+Re-run everything (not yet done from a clean cache; it rewrites the PNGs, so `git checkout` unchanged figures afterwards):
 ```sh
 for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg python $(basename $f) >/dev/null 2>&1 || echo FAIL $f); done
 ```
@@ -118,5 +118,5 @@ Per-row reasons are in `catalog.csv`. Summary:
 2. Compare figures with the NCL gallery images (not done systematically).
 3. Fill the data gaps with `$HACKN_DATA` (`util/find_missing_data.py`), NOAA ETOPO files, or geocat's MPAS/ICON files.
 4. Families not started, with data available: color, colormap, panel_6+, overlay, polyg, leg, annotate, mapgrid, mptick, tm, taylor, rose, pdf, table, spec, skewt, barb, veceff, conOncon, conwomap, filters, interp1d.
-5. Skipped within started families: `maponly_10/15/20/25/28/30` (counties, climate divisions, shapefile), `regrid_5`-style ESMF scripts needing missing SCRIP files, `regress_5` (missing data), `conLev_3`, `conLab_6`.
+5. Skipped within started families: `maponly_10/15/20/25/28/30` (counties, climate divisions, shapefile), `ESMF_regrid_*` and `regrid_6-9, 12-17` (missing files; `regrid_10` has its data and is still to do), `regress_5` (missing data), `conLev_3`, `conLab_6`.
 6. Housekeeping: nbstripout git filter, re-triage tiers, pytest runner.

@@ -5,7 +5,16 @@ Some atmospheric diagnostics, focused on analysis of CESM.
 The repo is organized into Notebooks, utilities (`util`), and notes (`docs`). 
 
 ## Examples
-This is now the main feature of hacknostics. Included are both Notebooks and python scripts. These are recreating many of the NCL examples. Specifically using minimal packages; focused on numpy, xarray, matplotlib, and cartopy. Lots of notes and comments about what works well and what doesn't. These examples try to keep the basic style of the NCL examples to the extent possible.
+This is now the main feature of hacknostics: Python versions of the [NCL Applications](https://www.ncl.ucar.edu/Applications/) gallery.
+Each example shows the computation with several libraries (UXarray, xarray, numpy; pandas and polars for tabular data) and two plots,
+one resembling NCL's and one meant to be better.
+
+- [examples/README.md](examples/README.md): setup, progress and the list of examples
+- [examples/NOTES.md](examples/NOTES.md): design rules, workflow, lessons learned and next steps
+
+```sh
+mamba env create -f environment.yml && mamba activate hacknostics
+```
 
 ## Notebooks
 

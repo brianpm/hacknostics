@@ -9,7 +9,9 @@ data) and two plots: one that looks like NCL's, and a better one. Plotly appears
 mamba env create -f environment.yml && mamba activate hacknostics
 ```
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
-script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
+script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from its folder with `python <name>.py`.
+To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
+that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
 ## Progress  (200 done, 32 deferred, 955 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
