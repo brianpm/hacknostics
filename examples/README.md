@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (34 done, 6 deferred, 1147 to do, 118 skipped of 1305)
+## Progress  (37 done, 9 deferred, 1141 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -48,9 +48,15 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [xy_15](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | spines/ticks |
 | ✅ [xy_16](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | multi-profile, log axis; labels are nearest lat |
 | ✅ [xy_17](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | fill between two curves |
+| ⏸ [xy_18](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs 8 TREFHT ensemble files + jones_glob_ann_2002.asc; large data |
 | ✅ [xy_2](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | examples/ncl_examples/plot_types/xy_2 |
 | ✅ [xy_24](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | fill between curves; above/below pairing assumed |
+| ✅ [xy_25](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | twin axes + extra curve |
+| ⏸ [xy_28](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs wind_hourly.txt (ASCII); check availability |
 | ✅ [xy_3](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | profile, reversed axis, dashes; atmos.nc |
+| ⏸ [xy_33](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs expl_33.txt (ASCII); check availability |
+| ✅ [xy_35](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | opacity panel |
+| ✅ [xy_36](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | multiple x ref lines |
 | ⏸ [xy_4](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | needs AtmJan360.nc, which is 404 on both the NCL site and geocat-datafiles |
 | ✅ [xy_5](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | filled XY + polyline; soi.nc |
 | ✅ [xy_6](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | explicit x labels; Jsst.nc |
