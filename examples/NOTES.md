@@ -79,6 +79,11 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 - Matplotlib gives all titles on an axes one pad, so the NCL main title is an annotation.
 - Side panels next to cartopy maps need `match_height` or latitudes do not line up.
 - Triangles crossing the date line must be masked.
+- cartopy `quiver(..., regrid_shape=)` silently drops points given as longitudes 180..360: wrap to -180..180 first.
+- A circular polar boundary needs a densely sampled path (`Path.unit_circle()` comes out as a polygon).
+- `streamplot` on a polar projection can leave a gap along the 180 meridian (seen in `stream_4`, not fixed).
+- NCL curly vectors have no matplotlib equivalent: use straight arrows and say so.
+- UXarray `zonal_mean` on a Gaussian grid differs from the row mean by ~0.014 K on a few rows.
 - `seam.nc` has duplicated element-edge nodes (7352 distinct of 9600).
 - `b003_TS_200-299.nc` and friends have invalid time units: `decode_times=False`.
 - The SOI series has NaNs; `y >= 0` / `y < 0` do not cover them.
@@ -98,7 +103,7 @@ Per-row reasons are in `catalog.csv`. Summary:
 1. Re-run all examples from a clean cache (suggested, not yet approved or done).
 2. Fill the data gaps: use `$HACKN_DATA`; or NOAA ETOPO files; or new UXarray examples around geocat's 30 km MPAS subset (`netcdf_files/MPAS/FalkoJudt/...`) and `triangular_grid_ICON.nc` (these would not be translations of NCL's plots).
 3. Regridding family (`ESMF_regrid_*`, `regrid_*`): UXarray remapping.
-4. Remaining zonal-adjacent and map families: `vert_*`, `dev_*`, `mask_4+`, `minmax_*`, `trimesh_2/5` (need `ctnccl.nc`).
+4. Remaining zonal-adjacent and map families: `vert_*`, `dev_2`, `vector_1/2/5+`, `stream_2/3/5`, `panel_6+`, `mask_4+`, `minmax_*`, `trimesh_2/5` (need `ctnccl.nc`).
 5. Housekeeping: nbstripout git filter, re-triage tiers, pytest runner.
 
 Open question to the user: which of 1-3 first.

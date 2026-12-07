@@ -36,6 +36,7 @@ FILES = {  # name -> sha256 (None = not pinned yet)
     "ctcbay.nc": "20eb742b3b06003fa7b991234002d2518823900e98ae5e4e0ec256ebdc0778e8",
     "83.nc": "2f7075f8ce482d95d701e61cce82be57b4da2cb00e164ab466e52dfcd40566b0",
     "ETOPO5.DAT": "471d3dd534144aa9a6551fe3e76320a06a45dade6fd8d45f7d6ad981d59f93c3",
+    "uvt.nc": "50c4445a0a6f255970aa7ec26de5c8bc638d39e941943529ab856999d795c2e0",
     "uv300.nc": "ce36d7b097d426ce7e0b1da32f1a58473c5185474a86cef591ab01152602d13d",
 }
 

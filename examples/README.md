@@ -11,7 +11,7 @@ mamba env create -f environment.yml && mamba activate hacknostics
 Example data is downloaded on first use (`hackn.data`) and cached. Each example is a jupytext pair (`.py` percent
 script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one with `python <name>.py`.
 
-## Progress  (62 done, 31 deferred, 1094 to do, 118 skipped of 1305)
+## Progress  (72 done, 31 deferred, 1084 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -39,6 +39,7 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [box_5](https://www.ncl.ucar.edu/Applications/box.shtml) | C | stats from data using NCL's percentile rule (differs from np.percentile) |
 | ⏸ [climo_1](https://www.ncl.ucar.edu/Applications/climo.shtml) | A | legacy: examples/ncl_to_python/climo_1.py; deferred: needs seasonal runave, decadal ttest, stipple overlay, NCL contour/labelbar helpers (do after a simpler map example); data slpNCEP.nc |
 | ✅ [climo_4](https://www.ncl.ucar.edu/Applications/climo.shtml) | A | examples/ncl_examples/plot_types/climo_4 (UXarray zonal_mean; ncl_palette/ncl_labelbar helpers) |
+| ✅ [dev_1](https://www.ncl.ucar.edu/Applications/dev.shtml) | A | 3 tiers; NCL defaults approximated |
 | ✅ [histo_1](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
 | ✅ [histo_3](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
 | ✅ [histo_4](https://www.ncl.ucar.edu/Applications/histo.shtml) | C | numpy/pandas/polars; hist_counts_* helpers match numpy edge rule; rand() replaced by numpy rng |
@@ -62,9 +63,16 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ⏸ [mpas_7](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [mpas_8](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
 | ⏸ [mpas_9](https://www.ncl.ucar.edu/Applications/mpas.shtml) | A | NCL data file not on the NCL site or in geocat-datafiles (geocat has MPAS.nc, a 30 km dyamond subset and triangular_grid_ICON.nc); revisit with those |
+| ✅ [panel_1](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [panel_2](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [panel_3](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [panel_4](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
+| ✅ [panel_5](https://www.ncl.ucar.edu/Applications/panel.shtml) | P | 3 tiers; NCL defaults approximated |
 | ✅ [scatter_1](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | random_chi scatter; numpy/pandas/polars |
 | ✅ [scatter_4](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | runave + regline; added hackn.ncl_funcs.runave |
 | ✅ [scatter_9](https://www.ncl.ucar.edu/Applications/interp1d.shtml) | C | lspoly cubic; NCL evaluates the fit at y, we use x |
+| ✅ [stream_1](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | 3 tiers; NCL defaults approximated |
+| ✅ [stream_4](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | 3 tiers; NCL defaults approximated |
 | ✅ [topo_1](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | see notebook |
 | ✅ [topo_2](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | see notebook |
 | ⏸ [topo_3](https://www.ncl.ucar.edu/Applications/topo.shtml) | A | needs ETOPO2/ETOPO1/EarthMap file, 404 on the NCL site and in geocat-datafiles (could substitute an ETOPO file from NOAA) |
@@ -78,6 +86,8 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [trimesh_1](https://www.ncl.ucar.edu/Applications/trimesh.shtml) | A | from_topology; node->face topological_mean; ele minus 1 |
 | ✅ [trimesh_3](https://www.ncl.ucar.edu/Applications/trimesh.shtml) | A | see notebook |
 | ✅ [trimesh_4](https://www.ncl.ucar.edu/Applications/trimesh.shtml) | A | see notebook |
+| ✅ [vector_3](https://www.ncl.ucar.edu/Applications/vector.shtml) | B | 3 tiers; NCL defaults approximated |
+| ✅ [vector_4](https://www.ncl.ucar.edu/Applications/vector.shtml) | B | 3 tiers; NCL defaults approximated |
 | ⏸ [wind_1](https://www.ncl.ucar.edu/Applications/wind.shtml) | B | legacy: examples/ncl_to_python/wind_1.py; deferred: spectral divergence (uv2dvG/dv2uvg) needs windspharm or geocat; decide on spectral dependency first |
 | ⏸ [wind_3](https://www.ncl.ucar.edu/Applications/wind.shtml) | B | legacy: examples/ncl_to_python/wind_3.py; deferred: same spectral-wind dependency as wind_1 |
 | ✅ [xy_1](https://www.ncl.ucar.edu/Applications/xy.shtml) | C | examples/ncl_examples/plot_types/xy_1 |
