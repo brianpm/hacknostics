@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (280 done, 32 deferred, 875 to do, 118 skipped of 1305)
+## Progress  (281 done, 35 deferred, 871 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -252,11 +252,15 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [scatter_8](https://www.ncl.ucar.edu/Applications/scatter.shtml) | C | see notebook; synthetic data where NCL uses random numbers |
 | ✅ [scatter_9](https://www.ncl.ucar.edu/Applications/interp1d.shtml) | C | lspoly cubic; NCL evaluates the fit at y, we use x |
 | ✅ [skewt_1](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | hackn.skewt ports NCL's chart; better: MetPy SkewT with a key, °F and height axes |
+| ⏸ [skewt_10](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | needs wrfout_d01_2017-09-02_05_00_00.ATC_P+FCST (not on NCL/geocat) |
 | ✅ [skewt_2](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | MetPy LCL/PW/Showalter match NCL; CAPE 3200 vs NCL's 4455 (parcel method); better shades CAPE/CIN, drops the made-up winds |
 | ✅ [skewt_3](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | column 4 is RH; Showalter needs extrapolation (station above 850 hPa); better: barbs every 50 hPa + hodograph |
 | ✅ [skewt_4](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | second sounding synthetic (seeded rng); better: legend, one barb column, LCLs marked |
 | ✅ [skewt_5](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | GridSpec 2-1-2 panel; better: surface / mixed-layer / most-unstable parcels side by side (CAPE 3212 vs 525) |
+| ⏸ [skewt_6](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | needs ruc2anl_130_20120501_0000_000.grb2 (not on NCL/geocat); D. Shea has ruc2anl_130_20090410_0200_000.grb2 as a possible stand-in (GRIB2 reader needed) |
+| ⏸ [skewt_7](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | needs Unidata IDD upper-air netCDF files (Upperair*.nc, ds336.0), not on NCL/geocat |
 | ✅ [skewt_8](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | manual 2x2 with barbs; pibal heights->p three ways (3.208 typo noted); better: skew-T + RH, theta/theta-e, mixing-ratio panels |
+| ✅ [skewt_9](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | numpy port reproduces all 15 script-computed indices in NCL's figure; MetPy standard definitions differ (LI, SWEAT, freezing level); CAPE 305 vs NCL 1379 |
 | ✅ [stream_1](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | 3 tiers; NCL defaults approximated |
 | ✅ [stream_2](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | see notebook; synthetic data where NCL uses random numbers |
 | ✅ [stream_3](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | see notebook; synthetic data where NCL uses random numbers |
