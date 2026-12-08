@@ -1,6 +1,6 @@
 # Working notes: NCL → Python examples
 
-Last updated 2026-12-07. 281 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20, panel_17,21,22,23,24,26, panel_9,10,11,27,28,29, panel_33,34,35, panel_30,36,37, panel_38,39,40, panel_41,42,43, panel_15_old,trilbar_17,trilbar_18,5x2_33,old_34, overlay_4..11,13..16, conOncon_9, skewt_1..5,8,9); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
+Last updated 2026-12-08. 281 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20, panel_17,21,22,23,24,26, panel_9,10,11,27,28,29, panel_33,34,35, panel_30,36,37, panel_38,39,40, panel_41,42,43, panel_15_old,trilbar_17,trilbar_18,5x2_33,old_34, overlay_4..11,13..16, conOncon_9, skewt_1..5,8,9); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
 
 ## Goal (the user's words, condensed)
 Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/) to Python, systematically.
@@ -96,7 +96,7 @@ for f in examples/ncl_examples/*/*/*.py; do (cd $(dirname $f) && MPLBACKEND=Agg 
 - Check a file's values against its own metadata. `mainprf.nc` (overlay_14) labels `air` as air temperature but holds potential temperature,
   and its `omega` exceeds its own `actual_range` 30-fold; the Storm files (overlay_6) have 224 missing points, so use `nanargmin`.
 - NCL's `vcMapDirection = True` maps arrow direction through the axes, so on a reversed pressure axis plot `-omega` with `angles="uv"`.
-- Skew-T: `hackn.skewt` ports NCL's `skewT_BackGround`/`skewT_PlotData` (NCL draws in a flat x–y plane, not on log p) for the NCL-look plots; better plots use MetPy's `SkewT`. NCL's default `Wthin` is 2 (every other barb). MetPy's `showalter_index` fails when a sounding starts above 850 hPa; `hackn.skewt.showalter` extrapolates. NCL's CAPE is far larger than MetPy's for the same parcel (4455 vs 3212 J/kg in skewt_2, 1379 vs 305 in skewt_9): quote the method; not yet traced to its cause.
+- Skew-T: `hackn.skewt` ports NCL's `skewT_BackGround`/`skewT_PlotData` (NCL draws in a flat x–y plane, not on log p) for the NCL-look plots; better plots use MetPy's `SkewT`. NCL's default `Wthin` is 2 (every other barb). MetPy's `showalter_index` fails when a sounding starts above 850 hPa; `hackn.skewt.showalter` extrapolates. NCL's CAPE is far larger than MetPy's for the same parcel (4455 vs 3212 J/kg in skewt_2, 1379 vs 305 in skewt_9): quote the method; not yet traced to its cause. `hackn.indices.sounding_indices` computes the whole skewt_9 index panel by published definitions (interpolated levels, layers from the station, Bunkers storm motion, NaN instead of −999) as a table that the panel is drawn from; reuse it for any sounding index panel.
 
 **Regridding**
 - UXarray has bilinear / nearest / IDW remapping, no conservative or spectral. Its bilinear is poor outside the source latitude range.

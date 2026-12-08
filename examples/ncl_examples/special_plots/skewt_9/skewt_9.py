@@ -320,6 +320,75 @@ fig.text(0.62, y - 0.005, "MetPy; heights above the station (15 m)", fontsize=8,
 fig.savefig(FIG / "skewt_9_better.png", dpi=150)
 
 # %% [markdown]
+# ## Plot 3: the whole NCL panel, from data and by the published definitions
+# The better plot above keeps only the standard indices. This one keeps NCL's layout and all of its indices, but computes each one
+# as it is defined in the literature, and draws the panel from a table instead of from thirty hand-written lines.
+# `hackn.indices.sounding_indices` returns one row per index (group, name, value, units, format, definition):
+# - **Levels are interpolated** (log p for pressures, height for heights). The script takes the nearest level instead.
+# - **Layers are measured from the station**, and the storm motion is Bunkers' right-mover.
+# - **Each formula is the published one**:
+#   - the SWEAT shear term needs all four of its conditions;
+#   - the lifted index lifts the surface parcel along the dry and then the moist adiabat;
+#   - the freezing level is where the temperature crosses 0 °C;
+#   - the KO-index uses 1000 hPa, not 950;
+#   - STP uses the LCL height;
+#   - BRN uses the difference of the density-weighted mean winds, 0–6 km minus 0–500 m;
+#   - SCP is SPC's fixed-layer form.
+# - **Missing values show as "–"** instead of −999. A value is missing when the sounding does not reach a level, or when there is no CAPE.
+#
+# Only the station name in the title is typed in; the colours follow each row's group. To redraw the panel for another sounding,
+# change the file that is read and the title.
+
+# %%
+from hackn.indices import format_value, sounding_indices
+from hackn.skewt import skewtx, skewty
+
+tab = sounding_indices(p, z, tc, tdc, wdir, wkt)
+print(tab[["group", "name", "value", "units", "definition"]].to_string(index=False))
+
+# side by side with NCL's figure, for the indices both print
+cmp = tab.set_index("name")["value"].rename("standard").to_frame()
+names = {"K-index (°C)": "K-index", "Total totals (°C)": "Total Totals", "TQ index (°C)": "TQ index", "LR 850-600 (°C/km)": "LR 850-600",
+         "PBL mixing (g/kg)": "PBL mixing", "KO-index (K)": "KO-index", "Freezing level (m)": "Freezing level",
+         "Th1000-500 (gpm)": "Th1000-500", "Lifted index (°C)": "Lifted index", "SWEAT": "SWEAT", "Shear 0-6 km (m/s)": "Shear 0-6km",
+         "Shear 0-3 km (m/s)": "Shear 0-3km", "Shear 0-1 km (m/s)": "Shear 0-1km", "SREH 0-3 km (m2/s2)": "SREH0-3km",
+         "SREH 0-1 km (m2/s2)": "SREH0-1km"}
+cmp["NCL gallery"] = pd.Series({names[k]: v for k, v in gallery.items()})
+print(cmp.dropna().round(1).to_string())
+
+# %%
+colours = {"Thermodynamic parameters": "black", "Thickness and temperatures": "blue", "Kinematic parameters": "#8b4513"}
+fig, ax = plt.subplots(figsize=(10.5, 9))
+fig.subplots_adjust(left=0.07, right=0.73, bottom=0.07, top=0.92)
+background(ax, "16716 LGAT Athens: indices by standard definitions", fahrenheit=False, color_fill=True,
+           fill_color="#e6dff0", title_size=13, title_x=0.5)
+ax.title.set_fontweight("bold")
+plot_data(ax, p, tc, tdc, z, wspd, wdir, thermo=False, wthin=1, col_temperature="red", col_dewpt="#66cd00", col_wind="blue",
+          lw=2.5, barb_length=5.5)
+mu_p, mu_t = tab.attrs["mu_profile"]                    # the most unstable parcel, whose CAPE and EL the panel prints
+ax.plot(skewtx(mu_t, skewty(mu_p)), skewty(mu_p), color="k", lw=1.2, ls="--")
+y = 0.98
+for group, rows in tab.groupby("group", sort=False):
+    y -= 0.03
+    fig.text(0.87, y, group, ha="center", fontweight="bold", fontsize=10.5, color=colours[group])
+    for row in rows.itertuples():
+        y -= 0.021
+        fig.text(0.87, y, format_value(row), ha="center", color=colours[group], fontsize=10)
+fig.text(0.87, y - 0.04, "Levels interpolated; layers from the station;\nstorm motion: Bunkers right-mover", ha="center",
+         fontsize=8, color="0.35")
+fig.savefig(FIG / "skewt_9_standard.png")
+
+# %% [markdown]
+# Most of the numbers agree with NCL's to within rounding. These change:
+# - Lifted index, SWEAT and freezing level, for the reasons under the tiers.
+# - KO-index: 1000 hPa in place of 950 hPa.
+# - PBL mixing ratio: a pressure-weighted mean over the lowest 1 km above the station. The script averages the levels up to 1 km above sea level.
+# - 0–1 km shear and 0–1 km helicity: measured from the station, with interpolated levels.
+#
+# The dashed curve is the most unstable parcel; here it is the surface parcel.
+# For a sounding with no CAPE, the EL and BRN are undefined and print "–". CAPE, EHI and the composite indices print 0.
+
+# %% [markdown]
 # ## Notes on the NCL → Python translation
 # - `numAsciiRow`/`asciiread` with one row fewer than the file → `np.genfromtxt(path, max_rows=88)` or `pd.read_csv(..., nrows=88)`.
 # - `closest_val(x, arr)` → `np.argmin(np.abs(arr - x))`; `decimalPlaces(x, n, True)` → `round(x, n)`.

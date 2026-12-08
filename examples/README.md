@@ -260,7 +260,7 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ⏸ [skewt_6](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | needs ruc2anl_130_20120501_0000_000.grb2 (not on NCL/geocat); D. Shea has ruc2anl_130_20090410_0200_000.grb2 as a possible stand-in (GRIB2 reader needed) |
 | ⏸ [skewt_7](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | needs Unidata IDD upper-air netCDF files (Upperair*.nc, ds336.0), not on NCL/geocat |
 | ✅ [skewt_8](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | manual 2x2 with barbs; pibal heights->p three ways (3.208 typo noted); better: skew-T + RH, theta/theta-e, mixing-ratio panels |
-| ✅ [skewt_9](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | numpy port reproduces all 15 script-computed indices in NCL's figure; MetPy standard definitions differ (LI, SWEAT, freezing level); CAPE 305 vs NCL 1379 |
+| ✅ [skewt_9](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | numpy port reproduces all 15 script-computed indices in NCL's figure; MetPy standard definitions differ (LI, SWEAT, freezing level); CAPE 305 vs NCL 1379; plot 3 redraws the full panel by standard definitions from hackn.indices |
 | ✅ [stream_1](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | 3 tiers; NCL defaults approximated |
 | ✅ [stream_2](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | see notebook; synthetic data where NCL uses random numbers |
 | ✅ [stream_3](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | see notebook; synthetic data where NCL uses random numbers |
