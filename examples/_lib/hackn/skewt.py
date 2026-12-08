@@ -168,15 +168,15 @@ def background(ax, title="", *, fahrenheit=True, color_fill=False, fill_color="p
             ax2.spines[s].set_visible(False)
         ax2.set_ylabel("Height (1000 Feet)" if height_ft else "Height (Km)", fontsize=label_size + 2, rotation=270, labelpad=16)
     if title:
-        ax.set_title(title, fontsize=title_size, x=title_x, pad=title_size * 0.9)
+        ax.set_title(title, fontsize=title_size, x=title_x, pad=title_size * 0.6 + 8)
     return frame
 
 
 # --- data ------------------------------------------------------------------------------------------------------------------
-def _barbs(ax, x, p, spd, wdir, color, lw, hemisphere):
+def _barbs(ax, x, p, spd, wdir, color, lw, hemisphere, length=6.5):
     rad = np.deg2rad(wdir)
     u, v = -spd * np.sin(rad), -spd * np.cos(rad)                   # meteorological direction: where the wind comes from
-    ax.barbs(np.full(len(p), x), skewty(p), u, v, color=color, length=6.5, linewidth=0.8 * lw, zorder=6,
+    ax.barbs(np.full(len(p), x), skewty(p), u, v, color=color, length=length, linewidth=0.8 * lw, zorder=6,
              flip_barb=hemisphere == "SH", clip_on=False)
 
 
@@ -208,10 +208,11 @@ def thermo_info(p, tc, tdc, parcel=0):
 
 def plot_data(ax, p, tc, tdc, z=None, wspd=None, wdir=None, *, print_z=True, thermo=True, plot_cape=True, parcel=0, wthin=2,
               col_temperature="k", col_dewpt="royalblue", col_cape="red", col_wind=None, col_info="sienna", ls_dewpt="-",
-              lw=3, xp_wind=45.0, height_winds=None, barb_lw=1.0, hemisphere="NH", info_size=11):
+              lw=3, xp_wind=45.0, height_winds=None, barb_lw=1.0, hemisphere="NH", info_size=11, z_size=10,
+              barb_length=6.5):
     """Draw a sounding on a `background` (NCL's `skewT_PlotData`). Keyword names follow the NCL `dataOpts`: `PrintZ`, `ThermoInfo`,
     `Cape`, `Parcel`, `Wthin`, `colTemperature`, `colDewPt`, `colCape`, `colWindP`, `linePatternDewPt`, `xpWind`,
-    `DrawWindBarbThk`, `hemisphere`; `height_winds=(height_m, speed, direction)` is `PlotWindH` with `Height`/`Hspd`/`Hdir`.
+    `DrawWindBarbThk`, `hemisphere`; `info_size`, `z_size`, `barb_length` scale the text and barbs for small panels; `height_winds=(height_m, speed, direction)` is `PlotWindH` with `Height`/`Hspd`/`Hdir`.
     Note NCL's default `Wthin = 2` draws every second barb. Returns the `thermo_info` dict (or None)."""
     p, tc, tdc = (np.asarray(a, float) for a in (p, tc, tdc))
     ok = np.isfinite(p) & np.isfinite(tc) & np.isfinite(tdc) & (p >= 100)
@@ -237,7 +238,7 @@ def plot_data(ax, p, tc, tdc, z=None, wspd=None, wdir=None, *, print_z=True, the
         x = skewtx(-30.0, skewty(1000.0))
         for pk, zk in zip(p, z):
             if pk in (1000, 850, 700, 500, 400, 300, 250, 200, 150, 100) and np.isfinite(zk):
-                ax.text(x, skewty(pk), f"{int(zk)}", fontsize=10, va="center", ha="center", zorder=6)
+                ax.text(x, skewty(pk), f"{int(zk)}", fontsize=z_size, va="center", ha="center", zorder=6)
 
     col_wind = col_wind or col_temperature
     xw = skewtx(xp_wind, skewty(1013.0))
@@ -247,13 +248,13 @@ def plot_data(ax, p, tc, tdc, z=None, wspd=None, wdir=None, *, print_z=True, the
         if wthin > 1:
             idw = idw[::wthin]
         if len(idw):
-            _barbs(ax, xw, p[idw], wspd[idw], wdir[idw], col_wind, barb_lw, hemisphere)
+            _barbs(ax, xw, p[idw], wspd[idw], wdir[idw], col_wind, barb_lw, hemisphere, barb_length)
     if height_winds is not None:                                     # pibal winds at heights: height -> pressure with a spline
         h, s, d = (np.asarray(a, float) for a in height_winds)
         zz, pz = np.asarray(z, float), p
         okz = np.isfinite(zz) & np.isfinite(pz)
         ph = CubicSpline(zz[okz], pz[okz])(h)
-        _barbs(ax, skewtx(45.0, skewty(1013.0)), ph, s, d, col_wind, barb_lw, hemisphere)
+        _barbs(ax, skewtx(45.0, skewty(1013.0)), ph, s, d, col_wind, barb_lw, hemisphere, barb_length)
     return info
 
 

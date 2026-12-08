@@ -13,7 +13,7 @@ script + `.ipynb`) in `examples/ncl_examples/<category>/<name>/`. Run one from i
 To use data already on disk, set `HACKN_DATA` to its folder; `python util/find_missing_data.py DIR` looks for the files
 that deferred examples need. Design rules, lessons learned and next steps are in [NOTES.md](NOTES.md).
 
-## Progress  (278 done, 32 deferred, 877 to do, 118 skipped of 1305)
+## Progress  (280 done, 32 deferred, 875 to do, 118 skipped of 1305)
 Tiers: A spatial/UXarray-capable, B regular lat/lon only, C tabular/1-D, P plotting technique only.
 The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts that build and update it.
 
@@ -255,6 +255,8 @@ The full triaged list is [catalog.csv](catalog.csv); `util/` has the scripts tha
 | ✅ [skewt_2](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | MetPy LCL/PW/Showalter match NCL; CAPE 3200 vs NCL's 4455 (parcel method); better shades CAPE/CIN, drops the made-up winds |
 | ✅ [skewt_3](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | column 4 is RH; Showalter needs extrapolation (station above 850 hPa); better: barbs every 50 hPa + hodograph |
 | ✅ [skewt_4](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | second sounding synthetic (seeded rng); better: legend, one barb column, LCLs marked |
+| ✅ [skewt_5](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | GridSpec 2-1-2 panel; better: surface / mixed-layer / most-unstable parcels side by side (CAPE 3212 vs 525) |
+| ✅ [skewt_8](https://www.ncl.ucar.edu/Applications/skewt.shtml) | C | manual 2x2 with barbs; pibal heights->p three ways (3.208 typo noted); better: skew-T + RH, theta/theta-e, mixing-ratio panels |
 | ✅ [stream_1](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | 3 tiers; NCL defaults approximated |
 | ✅ [stream_2](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | see notebook; synthetic data where NCL uses random numbers |
 | ✅ [stream_3](https://www.ncl.ucar.edu/Applications/stream.shtml) | B | see notebook; synthetic data where NCL uses random numbers |

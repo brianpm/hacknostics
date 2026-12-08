@@ -1,6 +1,6 @@
 # Working notes: NCL → Python examples
 
-Last updated 2026-12-07. 278 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20, panel_17,21,22,23,24,26, panel_9,10,11,27,28,29, panel_33,34,35, panel_30,36,37, panel_38,39,40, panel_41,42,43, panel_15_old,trilbar_17,trilbar_18,5x2_33,old_34, overlay_4..11,13..16, conOncon_9, skewt_1..4); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
+Last updated 2026-12-07. 280 examples done (200 plus mpas_2, mpas_4, topo_3, topo_4, topo_5 from Shea's data, then barb_1..4, veceff_1..4, overlay_1..3, conOncon_1,2,3,5,6, panel_6,7,8,12,13,14,15,16,18,19,20, panel_17,21,22,23,24,26, panel_9,10,11,27,28,29, panel_33,34,35, panel_30,36,37, panel_38,39,40, panel_41,42,43, panel_15_old,trilbar_17,trilbar_18,5x2_33,old_34, overlay_4..11,13..16, conOncon_9, skewt_1..5,8); all of them ran in one headless pass (with a warm data cache). Everything needed to continue on any machine is in this repo.
 
 ## Goal (the user's words, condensed)
 Translate the [NCL Applications gallery](https://www.ncl.ucar.edu/Applications/) to Python, systematically.
@@ -160,6 +160,6 @@ Per-row reasons are in `catalog.csv`. Summary:
 1. Re-run everything from an empty data cache and a fresh clone (not done).
 2. Compare figures with the NCL gallery images (not done systematically).
 3. Fill the data gaps with `$HACKN_DATA` (`util/find_missing_data.py`), NOAA ETOPO files, or geocat's MPAS/ICON files.
-4. Families not started, with data available: color, colormap, polyg, leg, annotate, mapgrid, mptick, tm, taylor, rose, pdf, table, spec, skewt (1–4 done; 5, 8, 9 next), conwomap, filters, interp1d.
+4. Families not started, with data available: color, colormap, polyg, leg, annotate, mapgrid, mptick, tm, taylor, rose, pdf, table, spec, skewt (1–5, 8 done; 9 next), conwomap, filters, interp1d.
 5. Skipped within started families: `maponly_10/15/20/25/28/30` (counties, climate divisions, shapefile), `ESMF_regrid_*` and `regrid_6-9, 12-17` (missing files; `regrid_10` has its data and is still to do), `regress_5` (missing data), `conLev_3`, `conLab_6`.
 6. Housekeeping: nbstripout git filter, re-triage tiers, pytest runner.
